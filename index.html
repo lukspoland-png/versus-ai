@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versus AI</title>
+<meta name="description" content="Versus AI tworzy strony internetowe, chatboty, agentów AI i automatyzacje dla małych firm. Zamów bezpłatną wycenę.">
+<meta name="claude:search" content="Strona firmowa Versus AI: studio, które tworzy strony internetowe, chatboty i agentów AI dla małych firm. Ciemnogranatowa strona w błękicie i cyjanie, na tle świecącej grafiki sieci AI, z podglądem rozmowy z chatbotem, opisem usług, procesem współpracy, przykładowymi pakietami, pytaniami, formularzem zamówienia i czatbotem, który pomaga go wypełnić.">
+<meta name="theme-color" content="#0a0f1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE a young AI studio introducing itself, confident but friendly
+   IDEA the logo's glowing network of nodes: every service is a node, the process is a line between them
+   COLOUR deep navy ground, electric blue support, cyan accent
+   TYPE Space Grotesk 700 + Inter */
+:root{color-scheme:dark;--bg:#0a0f1d;--bg2:#0f1729;--card:#131d33;--line:#22304f;--line2:#2c3d62;--ink:#eef4ff;--mut:#9fb0cf;--blue:#3b82f6;--cyan:#22d3ee;--err:#fb7185;--grad:linear-gradient(135deg,var(--blue),var(--cyan));--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,29,.35),rgba(10,15,29,.8) 75%),url(tlo.jpg) center 30%/cover no-repeat}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.06;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,66px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,18px)}
+.lead{font-size:18px;color:var(--mut);max-width:60ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--grad);border-radius:2px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cyan);color:#04121f;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,border-color .25s,color .25s}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--ease)}
+.btn.p{background:var(--grad);color:#04121f;box-shadow:0 8px 24px -10px rgba(34,211,238,.6)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(34,211,238,.75)}
+.btn.s{border-color:var(--line2);color:var(--ink);background:rgba(15,23,41,.6)}
+.btn.s:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(0)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(10,15,29,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
+nav.stuck{border-bottom-color:var(--line);background:rgba(10,15,29,.9)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:calc(1200px + 10vw)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}
+.brand i{width:42px;height:42px;border-radius:10px;background:url(logo.jpg) -32px -27px/108px no-repeat;box-shadow:0 0 0 1px var(--line2)}
+.brand b{color:var(--cyan);font-weight:700}
+.links{display:flex;gap:4px 22px;margin-left:auto;align-items:center}
+.links a:not(.btn){position:relative;text-decoration:none;color:var(--mut);padding:10px 2px;font-size:15px;transition:color .2s}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.links a:not(.btn):hover{color:var(--ink)}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.links .btn{min-height:44px;padding:0 18px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(90deg,rgba(10,15,29,.85) 0%,rgba(10,15,29,.4) 60%,transparent);padding-top:clamp(48px,7vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:rgba(15,23,41,.7);border-radius:99px;padding:6px 14px 6px 8px;font-size:14px;color:var(--mut);margin-bottom:22px}
+.pill b{background:var(--grad);color:#04121f;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.hero .lead{margin:22px 0 32px;font-size:clamp(17px,1.5vw,19px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.trust div{display:grid}
+.trust strong{font:700 28px "Space Grotesk",sans-serif;color:var(--ink);line-height:1.1}
+.trust span{font-size:14px;color:var(--mut)}
+.stage{position:relative;min-height:480px;display:grid;place-items:center;padding-top:36px}
+.stage::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 65%);filter:blur(10px);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.15);opacity:.7}}
+.demo-tag{position:absolute;top:0;right:0;z-index:1;font-size:12px;color:var(--mut);border:1px dashed var(--line2);border-radius:99px;padding:3px 10px;background:rgba(10,15,29,.7)}
+.chat{position:relative;width:min(100%,400px);background:var(--bg2);border:1px solid #2a3c63;border-radius:20px;box-shadow:0 40px 80px -30px #000,0 0 0 1px #0ff1 inset;overflow:hidden;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.chat header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(90deg,#16295a,#0f3a52);font-weight:600}
+.chat header i{width:34px;height:34px;border-radius:50%;background:url(logo.jpg) -27px -23px/88px no-repeat;border:1px solid var(--cyan)}
+.chat header small{display:block;font-weight:400;color:var(--cyan);font-size:13px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:16px;min-height:300px}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.t{color:var(--mut);font-style:italic}
+.chat footer{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.chat footer span{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.anim .m{animation:pop .45s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:48px}
+
+/* services */
+#uslugi,#cennik{background:rgba(10,15,29,.6)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.svc{position:relative;background:rgba(15,23,41,.88);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 20px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;overflow:hidden}
+.svc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(34,211,238,.1),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.svc:hover{transform:translateY(-4px);border-color:#2f5a8f;box-shadow:0 24px 48px -24px rgba(34,211,238,.35)}
+.svc:hover::after{opacity:1}
+.svc svg{grid-row:span 4;width:56px;height:56px;transition:transform .35s var(--ease)}
+.svc:hover svg{transform:scale(1.08) rotate(-3deg)}
+.svc p{color:var(--mut)}
+.svc ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.svc li{margin-bottom:2px}
+.svc li::marker{color:var(--cyan)}
+.svc .more{justify-self:start;margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;color:var(--cyan);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.svc .more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* process */
+.proc{background:rgba(15,23,41,.85);border-block:1px solid var(--line)}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.route::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--grad);transform-origin:left;transition:transform 1.4s var(--ease)}
+.js .route:not(.in)::before{transform:scaleX(0)}
+.route li{position:relative}
+.node{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 22px #22d3ee55;margin-bottom:20px;transition:box-shadow .3s,transform .3s var(--ease)}
+.route li:hover .node{box-shadow:0 0 34px #22d3eeaa;transform:scale(1.06)}
+.node svg{width:26px;height:26px}
+.route small{display:block;color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:.08em;margin-bottom:4px}
+.route h3{margin-bottom:8px}
+.route p{color:var(--mut);font-size:15px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:rgba(15,23,41,.88);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.plan:hover{transform:translateY(-4px);border-color:#2f5a8f;box-shadow:0 24px 48px -24px rgba(34,211,238,.3)}
+.plan.hot{border-color:var(--cyan);background:linear-gradient(180deg,#10284a,rgba(15,23,41,.92) 60%);box-shadow:0 0 0 1px rgba(34,211,238,.25),0 30px 60px -30px rgba(34,211,238,.4)}
+.plan .pr{font:700 clamp(30px,3vw,38px) "Space Grotesk",sans-serif;white-space:nowrap}
+.plan .pr.txt{white-space:normal;font-size:clamp(24px,2.2vw,28px);line-height:1.15}
+.plan .pr small{font:500 15px Inter,sans-serif;color:var(--mut)}
+.plan ul{margin:0;padding-left:18px;color:var(--mut);flex:1}
+.plan li{margin-bottom:6px}
+.plan li::marker{color:var(--cyan)}
+.plan .badge{align-self:flex-start;background:var(--cyan);color:#04121f;font-size:13px;font-weight:600;border-radius:99px;padding:3px 12px}
+.note{margin-top:20px;color:var(--mut);font-size:14px}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--cyan)}
+summary::after{content:"+";color:var(--cyan);font-size:24px;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding-bottom:20px}
+
+/* order */
+#zamow{background:linear-gradient(180deg,rgba(10,15,29,.7),rgba(12,22,44,.92))}
+.order{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.order aside{position:sticky;top:100px}
+.order aside .lead{margin:16px 0 26px}
+.ways{display:grid;gap:14px;margin:0 0 26px;padding:0;list-style:none}
+.ways li{display:flex;gap:14px;align-items:flex-start;color:var(--mut)}
+.ways b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font:600 14px "Space Grotesk",sans-serif}
+.ways strong{color:var(--ink);font-weight:600}
+.botcard{border:1px solid var(--line2);border-radius:16px;padding:20px;background:rgba(15,23,41,.75);display:grid;gap:12px}
+.botcard p{color:var(--mut);font-size:15px}
+.direct{margin-top:22px;color:var(--mut);font-size:15px}
+.direct a{color:var(--cyan)}
+form.of{position:relative;background:rgba(15,23,41,.92);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;box-shadow:0 40px 80px -40px #000}
+form.of h3{grid-column:1/-1;font-size:22px}
+form.of .full{grid-column:1/-1}
+.field{display:grid;gap:7px;font-size:15px;font-weight:500;align-content:start}
+.field .opt{color:var(--mut);font-weight:400;font-size:13px}
+.req{color:var(--cyan)}
+input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:13px 14px;width:100%;transition:border-color .2s,box-shadow .2s,background-color .4s}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+input:hover,textarea:hover,select:hover{border-color:#3d5486}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.2);outline:none}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.chips legend{font-size:15px;font-weight:500;margin-bottom:8px;padding:0}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label>span{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:9px 16px;font-size:15px;color:var(--mut);background:var(--bg);transition:all .2s}
+.chips label:hover>span{border-color:var(--cyan);color:var(--ink)}
+.chips input:checked+span{background:var(--grad);border-color:transparent;color:#04121f;font-weight:600}
+.chips input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);font-weight:400;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--cyan);padding:0}
+.err{color:var(--err);font-size:13px;font-weight:500;min-height:0}
+.err:empty{display:none}
+[aria-invalid="true"]{border-color:var(--err)!important}
+.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%{background-color:rgba(34,211,238,.28);box-shadow:0 0 0 3px rgba(34,211,238,.35)}100%{background-color:var(--bg)}}
+.chips .flash>span,.chips span.flash{animation:flashc 1.4s var(--ease)}
+@keyframes flashc{0%{box-shadow:0 0 0 4px rgba(34,211,238,.45)}}
+.formfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.formfoot small{color:var(--mut);font-size:13px}
+.botfilled{grid-column:1/-1;display:none;align-items:center;gap:10px;border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.botfilled.show{display:flex}
+.thanks{display:none;grid-column:1/-1;border:1px solid var(--cyan);border-radius:16px;padding:22px;background:#0c2b3a}
+.thanks.show{display:grid;gap:10px}
+.thanks h3{font-size:22px}
+.thanks p{color:var(--mut)}
+.thanks a{color:var(--cyan)}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);background:#070b16;padding-block:32px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== chatbot widget ===== */
+.cb-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;height:62px;padding:0 22px 0 8px;border-radius:99px;border:0;cursor:pointer;background:var(--grad);color:#04121f;font:600 16px Inter,sans-serif;box-shadow:0 16px 40px -12px rgba(34,211,238,.7);transition:transform .3s var(--ease),box-shadow .3s}
+.cb-fab:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 44px -12px rgba(34,211,238,.85)}
+.cb-fab i{width:46px;height:46px;border-radius:50%;background:#0a0f1d url(logo.jpg) -30px -26px/100px no-repeat;border:2px solid #0a0f1d}
+.cb-fab::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid var(--cyan);opacity:0;animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(.95)}100%{opacity:0;transform:scale(1.15)}}
+.cb-fab .dot{position:absolute;top:4px;left:42px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #0a0f1d}
+.cb-open .cb-fab{transform:scale(.9);opacity:0;pointer-events:none}
+.cb{position:fixed;right:22px;bottom:22px;z-index:70;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 44px));display:flex;flex-direction:column;background:var(--bg2);border:1px solid #2a3c63;border-radius:22px;box-shadow:0 40px 90px -20px #000,0 0 0 1px #0ff1 inset;overflow:hidden;transform-origin:bottom right;transition:transform .35s var(--ease),opacity .3s;font-size:15px}
+.cb[hidden]{display:flex;visibility:hidden;opacity:0;transform:translateY(16px) scale(.96);pointer-events:none}
+.cb-head{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;background:linear-gradient(90deg,#16295a,#0f3a52);border-bottom:1px solid var(--line)}
+.cb-head i{width:38px;height:38px;flex:none;border-radius:50%;background:url(logo.jpg) -29px -25px/96px no-repeat;border:1px solid var(--cyan)}
+.cb-head div{flex:1;line-height:1.3}
+.cb-head strong{font:600 16px "Space Grotesk",sans-serif}
+.cb-head small{display:block;color:var(--cyan);font-size:13px}
+.cb-ico{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--mut);cursor:pointer;transition:background-color .2s,color .2s}
+.cb-ico:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.cb-ico svg{width:20px;height:20px}
+.cb-prog{height:3px;background:var(--line)}
+.cb-prog span{display:block;height:100%;width:0;background:var(--grad);transition:width .4s var(--ease)}
+.cb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scroll-behavior:smooth}
+.cb-log .m{animation:pop .35s var(--ease) both}
+.cb-log .m.b strong{color:var(--cyan)}
+.cb-typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:4px}
+.cb-typing span{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bounce 1.1s infinite}
+.cb-typing span:nth-child(2){animation-delay:.15s}.cb-typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.sum{align-self:stretch;max-width:none;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:6px 14px}
+.sum dl{margin:0}
+.sum div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.sum div:last-child{border-bottom:0}
+.sum dt{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sum dd{margin:0;grid-column:1;font-size:15px;overflow-wrap:anywhere}
+.sum button{grid-column:2;grid-row:1/span 2;border:1px solid var(--line2);background:transparent;color:var(--cyan);border-radius:8px;padding:6px 10px;font:500 13px Inter,sans-serif;cursor:pointer}
+.sum button:hover{border-color:var(--cyan);background:rgba(34,211,238,.08)}
+.cb-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.cb-quick:empty{display:none}
+.cb-quick button{border:1px solid var(--cyan);background:rgba(34,211,238,.06);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--ease);animation:pop .35s var(--ease) both}
+.cb-quick button:hover{background:var(--cyan);color:#04121f;transform:translateY(-1px)}
+.cb-quick button.main{background:var(--grad);border-color:transparent;color:#04121f;font-weight:600}
+.cb-form{display:flex;gap:8px;padding:12px 12px 14px;border-top:1px solid var(--line);background:rgba(10,15,29,.6)}
+.cb-form input{flex:1;padding:12px 14px;border-radius:12px}
+.cb-form input:disabled{opacity:.5}
+.cb-send{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:12px;border:0;background:var(--grad);color:#04121f;cursor:pointer;transition:transform .2s var(--ease),opacity .2s}
+.cb-send:hover{transform:translateY(-1px)}
+.cb-send:disabled{opacity:.4;cursor:default;transform:none}
+.cb-send svg{width:20px;height:20px}
+.cb-hint{padding:0 16px 8px;font-size:12px;color:var(--mut)}
+.cb-hint:empty{display:none}
+/* gdy prawdziwy czat jest otwarty, przykładowy czat w nagłówku przygasa, żeby nie było dwóch okien naraz */
+.stage>*{transition:opacity .4s var(--ease),filter .4s var(--ease)}
+.cb-open .stage>*{opacity:.12;filter:blur(3px) grayscale(.6)}
+/* przycisk czatu chowa się, gdy zasłoniłby pola formularza albo podziękowanie */
+.cb-fab{transition:transform .3s var(--ease),box-shadow .3s,opacity .25s}
+.cb-fab.away{opacity:0;pointer-events:none}
+
+/* responsive */
+@media(max-width:980px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}.plans{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}.order{grid-template-columns:minmax(0,1fr)}.order aside{position:static}}
+@media(max-width:800px){.hero{background:rgba(10,15,29,.6)}.hero .wrap,.faqgrid,.head,.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:430px}.links a:not(.btn){display:none}.head{margin-bottom:32px}}
+@media(max-width:560px){
+  .route{grid-template-columns:minmax(0,1fr)}
+  .svc{grid-template-columns:minmax(0,1fr);padding:22px}.svc svg{grid-row:auto}
+  .stage{min-height:0;padding:44px 0 20px}
+  form.of{grid-template-columns:minmax(0,1fr)}
+  .cta .btn{flex:1 1 100%}
+  .links .btn{padding:0 14px;font-size:15px}
+  .brand{font-size:18px}
+  .trust{gap:16px 24px}.trust strong{font-size:24px}
+  .cb-fab{right:14px;bottom:14px;height:62px;width:62px;padding:0;justify-content:center}
+  .cb-fab-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cb-fab i{width:50px;height:50px;background-position:-33px -28px;background-size:110px}
+  .cb-fab .dot{left:44px;top:2px}
+  footer.site{padding-bottom:96px}
+  .cb{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<nav aria-label="Menu główne" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Versus AI, na górę strony"><i aria-hidden="true"></i>Versus <b>AI</b></a>
+  <div class="links">
+    <a href="#uslugi">Usługi</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a>
+    <a class="btn p" href="#zamow">Zamów wycenę</a>
+  </div>
+</div></nav>
+
+<main id="main">
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <p class="pill rv"><b>Nowość</b> Darmowa wycena w 24 godziny</p>
+    <h1 class="rv" style="--d:.08s">Twoja firma.<br>Wsparta przez <span class="grad">AI</span>.</h1>
+    <p class="lead rv" style="--d:.16s">Robimy strony internetowe, chatboty i agentów AI, które pracują za Ciebie: odpowiadają klientom o każdej porze i zdejmują z Ciebie nudną robotę. Bez technicznego żargonu, krok po kroku.</p>
+    <div class="cta rv" style="--d:.24s">
+      <a class="btn p" href="#zamow">Zamów bezpłatną wycenę<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="btn s" type="button" data-open-bot>Porozmawiaj z asystentem</button>
+    </div>
+    <div class="trust rv" style="--d:.32s">
+      <div><strong>24 h</strong><span>na odpowiedź i wycenę</span></div>
+      <div><strong>kilka dni</strong><span>do gotowej strony</span></div>
+      <div><strong>24/7</strong><span>tyle pracuje Twój chatbot</span></div>
+    </div>
+  </div>
+  <div class="stage rv" style="--d:.2s">
+    <span class="demo-tag">przykład chatbota</span>
+    <div class="chat" role="img" aria-label="Przykładowa rozmowa klienta z chatbotem na stronie salonu fryzjerskiego">
+      <header><i></i><div>Asystent salonu Lila<small>● online, odpowiada od razu</small></div></header>
+      <div class="msgs" id="msgs"></div>
+      <footer><span>Napisz wiadomość…</span></footer>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="uslugi" aria-labelledby="h-uslugi"><div class="wrap">
+  <div class="head">
+    <div class="rv"><p class="eyebrow">Usługi</p><h2 id="h-uslugi">Co możemy dla Ciebie zrobić</h2></div>
+    <p class="lead rv" style="--d:.1s">Cztery rzeczy, w których AI naprawdę oszczędza czas i pieniądze małej firmy. Możesz wziąć jedną albo połączyć je w całość.</p>
+  </div>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band proc" id="proces" aria-labelledby="h-proces"><div class="wrap">
+  <div class="head">
+    <div class="rv"><p class="eyebrow">Proces</p><h2 id="h-proces">Jak wygląda współpraca</h2></div>
+    <p class="lead rv" style="--d:.1s">Prosto i bez niespodzianek. Na każdym etapie widzisz, co się dzieje, i nic nie idzie dalej bez Twojej zgody.</p>
+  </div>
+  <ol class="route" id="route"></ol>
+</div></section>
+
+<section class="band" id="cennik" aria-labelledby="h-cennik"><div class="wrap">
+  <div class="head">
+    <div class="rv"><p class="eyebrow">Cennik</p><h2 id="h-cennik">Pakiety na start</h2></div>
+    <p class="lead rv" style="--d:.1s">Każdy projekt wyceniamy indywidualnie. Poniżej orientacyjne widełki, żebyś wiedział, czego się spodziewać.</p>
+  </div>
+  <div class="plans" id="plans"></div>
+  <p class="note">Ceny są przykładowe, do uzupełnienia przed publikacją strony.</p>
+</div></section>
+
+<section class="band proc" id="faq" aria-labelledby="h-faq"><div class="wrap faqgrid">
+  <div class="rv">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="h-faq">Częste pytania</h2>
+    <p class="lead" style="margin-top:16px">Nie ma tu Twojego pytania? Zapytaj naszego asystenta albo napisz w formularzu.</p>
+  </div>
+  <div id="qa" class="rv" style="--d:.1s"></div>
+</div></section>
+
+<section class="band" id="zamow" aria-labelledby="h-zamow"><div class="wrap order">
+  <aside class="rv" id="kontakt">
+    <p class="eyebrow">Zamów</p>
+    <h2 id="h-zamow">Formularz zamówienia</h2>
+    <p class="lead">Opisz, czego potrzebujesz. Odezwiemy się w ciągu 24 godzin z pomysłem i wyceną. Rozmowa i wycena nic nie kosztują.</p>
+    <ol class="ways">
+      <li><b>1</b><span><strong>Wypełnij formularz</strong> albo pozwól, żeby zrobił to za Ciebie nasz asystent.</span></li>
+      <li><b>2</b><span><strong>Dostajesz wycenę</strong> i propozycję terminu na krótką rozmowę.</span></li>
+      <li><b>3</b><span><strong>Startujemy</strong>, gdy wszystko jest dla Ciebie jasne.</span></li>
+    </ol>
+    <div class="botcard">
+      <p>Nie lubisz formularzy? Asystent zada Ci kilka prostych pytań i sam wszystko wpisze.</p>
+      <button class="btn p" type="button" data-open-bot>Wypełnij z asystentem</button>
+    </div>
+    <p class="direct">Wolisz napisać od razu? <a href="mailto:biuro.versusai@gmail.com">biuro.versusai@gmail.com</a></p>
+  </aside>
+
+  <!--
+    FORMULARZ ZAMÓWIENIA
+    Teraz: przycisk "Wyślij" otwiera program pocztowy odwiedzającego z gotową wiadomością (mailto:).
+    Później, gdy będzie prawdziwy serwis formularzy (np. Formspree):
+      1. Załóż formularz na https://formspree.io i skopiuj jego adres, np. https://formspree.io/f/abcdwxyz
+      2. Wpisz go w stałej FORM_ENDPOINT w skrypcie na dole strony (szukaj: FORM_ENDPOINT).
+      Skrypt wyśle wtedy dane bezpośrednio, bez otwierania poczty.
+  -->
+  <form class="of rv" id="order" novalidate aria-labelledby="h-form" style="--d:.1s">
+    <h3 id="h-form">Twoje zamówienie</h3>
+    <p class="botfilled" id="botfilled" role="status"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10l4 4 8-8" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.</span></p>
+
+    <label class="field" for="f-name"><span>Imię i nazwisko <span class="req" aria-hidden="true">*</span></span>
+      <input id="f-name" name="imie" autocomplete="name" required aria-describedby="e-name">
+      <span class="err" id="e-name"></span>
+    </label>
+    <label class="field" for="f-email"><span>E-mail <span class="req" aria-hidden="true">*</span></span>
+      <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+      <span class="err" id="e-email"></span>
+    </label>
+    <label class="field" for="f-phone"><span>Telefon <span class="opt">(opcjonalnie)</span></span>
+      <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone">
+      <span class="err" id="e-phone"></span>
+    </label>
+    <label class="field" for="f-company"><span>Firma <span class="opt">(opcjonalnie)</span></span>
+      <input id="f-company" name="firma" autocomplete="organization">
+    </label>
+
+    <fieldset class="chips full" id="f-service" aria-describedby="e-service">
+      <legend>Usługa <span class="req" aria-hidden="true">*</span></legend>
+      <label><input type="radio" name="usluga" value="Strona www" required><span>Strona www</span></label>
+      <label><input type="radio" name="usluga" value="Czatbot"><span>Czatbot</span></label>
+      <label><input type="radio" name="usluga" value="Agent AI"><span>Agent AI</span></label>
+      <label><input type="radio" name="usluga" value="Automatyzacja"><span>Automatyzacja</span></label>
+      <label><input type="radio" name="usluga" value="Inne"><span>Inne</span></label>
+      <span class="err" id="e-service" style="flex-basis:100%"></span>
+    </fieldset>
+
+    <label class="field full" for="f-desc"><span>Opis potrzeb <span class="req" aria-hidden="true">*</span></span>
+      <textarea id="f-desc" name="opis" required placeholder="Np. prowadzę salon kosmetyczny i chcę, żeby klientki mogły same umawiać wizyty przez stronę." aria-describedby="e-desc"></textarea>
+      <span class="err" id="e-desc"></span>
+    </label>
+
+    <label class="field" for="f-budget"><span>Budżet</span>
+      <select id="f-budget" name="budzet">
+        <option value="">Wybierz…</option>
+        <option>do 2 000 zł</option>
+        <option>2 000 – 5 000 zł</option>
+        <option>5 000 – 10 000 zł</option>
+        <option>powyżej 10 000 zł</option>
+        <option>Jeszcze nie wiem</option>
+      </select>
+    </label>
+    <label class="field" for="f-when"><span>Termin</span>
+      <select id="f-when" name="termin">
+        <option value="">Wybierz…</option>
+        <option>Jak najszybciej</option>
+        <option>W ciągu miesiąca</option>
+        <option>1–3 miesiące</option>
+        <option>Bez pośpiechu</option>
+      </select>
+    </label>
+
+    <div class="full">
+      <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="zgoda" required aria-describedby="e-consent"><span>Zgadzam się na kontakt w sprawie mojego zamówienia (e-mailem lub telefonicznie). <span class="req" aria-hidden="true">*</span></span></label>
+      <span class="err" id="e-consent"></span>
+    </div>
+
+    <div class="formfoot">
+      <small><span class="req">*</span> pola wymagane</small>
+      <button class="btn p" type="submit">Wyślij zamówienie<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div class="thanks" id="thanks" role="status" tabindex="-1"></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Versus <b>AI</b></a>
+  <span>Strony, chatboty i agenci AI dla małych firm</span>
+  <span>© 2026 Versus AI</span>
+</div></footer>
+
+<!-- ===== CZATBOT (skrypt bez AI: zadaje pytania po kolei i wypełnia formularz) ===== -->
+<button class="cb-fab" id="cb-fab" type="button" aria-controls="cb" aria-expanded="false"><i aria-hidden="true"></i><span class="dot" aria-hidden="true"></span><span class="cb-fab-t">Pomóc w zamówieniu?</span></button>
+<section class="cb" id="cb" role="dialog" aria-labelledby="cb-title" hidden>
+  <div class="cb-head">
+    <i aria-hidden="true"></i>
+    <div><strong id="cb-title">Asystent Versus AI</strong><small>● pomoże Ci wypełnić zamówienie</small></div>
+    <button class="cb-ico" id="cb-restart" type="button" aria-label="Zacznij rozmowę od nowa" title="Zacznij od nowa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="cb-ico" id="cb-close" type="button" aria-label="Zamknij czat" title="Zamknij (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="cb-prog" aria-hidden="true"><span id="cb-prog"></span></div>
+  <div class="cb-log" id="cb-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Wiadomości czatu"></div>
+  <div class="cb-quick" id="cb-quick" role="group" aria-label="Szybkie odpowiedzi"></div>
+  <p class="cb-hint" id="cb-hint"></p>
+  <form class="cb-form" id="cb-form" autocomplete="off">
+    <label for="cb-in" class="sr">Twoja odpowiedź</label>
+    <input id="cb-in" type="text" placeholder="Napisz odpowiedź…" maxlength="600">
+    <button class="cb-send" type="submit" aria-label="Wyślij odpowiedź"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- treść sekcji ---------- */
+const ic={
+  web:'<rect x="6" y="10" width="44" height="34" rx="5" fill="#12234a" stroke="#3b82f6" stroke-width="2"/><path d="M6 18h44" stroke="#3b82f6" stroke-width="2"/><circle cx="12" cy="14" r="1.6" fill="#22d3ee"/><circle cx="17" cy="14" r="1.6" fill="#22d3ee"/><rect x="12" y="24" width="18" height="4" rx="2" fill="#22d3ee"/><rect x="12" y="32" width="28" height="3" rx="1.5" fill="#3b82f6"/><rect x="12" y="38" width="20" height="3" rx="1.5" fill="#3b82f6"/>',
+  chat:'<path d="M8 12h32a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-9 7v-7H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#12234a" stroke="#3b82f6" stroke-width="2"/><circle cx="16" cy="25" r="2.5" fill="#22d3ee"/><circle cx="24" cy="25" r="2.5" fill="#22d3ee"/><circle cx="32" cy="25" r="2.5" fill="#22d3ee"/>',
+  agent:'<path d="M28 6l20 12v20L28 50 8 38V18z" fill="#12234a" stroke="#3b82f6" stroke-width="2"/><path d="M28 6v44M8 18l40 20M48 18L8 38" stroke="#3b82f6" stroke-width="1.2" opacity=".7"/><circle cx="28" cy="28" r="5" fill="#22d3ee"/><circle cx="28" cy="6" r="2.5" fill="#22d3ee"/><circle cx="48" cy="38" r="2.5" fill="#22d3ee"/><circle cx="8" cy="38" r="2.5" fill="#22d3ee"/>',
+  auto:'<circle cx="28" cy="28" r="20" fill="#12234a" stroke="#3b82f6" stroke-width="2"/><path d="M18 28a10 10 0 0 1 17-7M38 28a10 10 0 0 1-17 7" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35 15v7h-7M21 41v-7h7" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  talk:'<path d="M3 5h14v9H9l-4 3v-3H3z" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>',
+  plan:'<path d="M4 4h16v16H4zM8 9h8M8 13h5" fill="none" stroke="#22d3ee" stroke-width="2"/>',
+  build:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>',
+  care:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>'
+};
+const svc=[
+  ['web','Strony internetowe','Szybka, nowoczesna wizytówka firmy, która dobrze wygląda na telefonie i zachęca do kontaktu.',['Projekt dopasowany do Twojej marki','Teksty napisane razem z AI','Gotowa w kilka dni'],'Strona www'],
+  ['chat','Chatboty na stronę','Asystent, który zna Twoją ofertę i odpowiada klientom 24/7, także w nocy i w weekend.',['Odpowiedzi na częste pytania','Zbieranie zapytań i rezerwacji','Rozmowa po polsku i angielsku'],'Czatbot'],
+  ['agent','Agenci AI','Cyfrowi pomocnicy, którzy sami wykonują zadania: szukają informacji, piszą maile, uzupełniają dane.',['Obsługa skrzynki e-mail','Przygotowanie ofert i podsumowań','Praca na Twoich dokumentach'],'Agent AI'],
+  ['auto','Automatyzacje','Połączenie narzędzi, których już używasz, tak żeby powtarzalne czynności działy się same.',['Formularz → arkusz → powiadomienie','Faktury i przypomnienia','Mniej ręcznego przepisywania'],'Automatyzacja']
+];
+$('#svc').innerHTML=svc.map(([k,h,p,l,v],i)=>`<article class="svc rv" style="--d:${i%2*.1}s"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[k]}</svg><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="#zamow" data-svc="${v}">Zamów: ${h.toLowerCase()} →</a></article>`).join('');
+
+const steps=[
+  ['talk','Rozmowa','Darmowe 30 minut. Opowiadasz o firmie, my słuchamy i pytamy, gdzie tracisz najwięcej czasu.'],
+  ['plan','Plan i wycena','Dostajesz prosty opis: co zrobimy, ile to kosztuje i kiedy będzie gotowe.'],
+  ['build','Budowa','Tworzymy stronę, bota albo agenta i pokazujemy postępy. Ty mówisz, co poprawić.'],
+  ['care','Start i opieka','Uruchamiamy, uczymy Cię z tego korzystać i zostajemy pod telefonem, gdy coś trzeba zmienić.']
+];
+$('#route').innerHTML=steps.map(([k,h,p],i)=>`<li class="rv" style="--d:${i*.12}s"><div class="node"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg></div><small>KROK ${i+1}</small><h3>${h}</h3><p>${p}</p></li>`).join('');
+
+const plans=[
+  ['Start','od 1 000 zł','Wizytówka dla firmy, która chce dobrze wyglądać w sieci.',['Strona do 5 sekcji','Wersja na telefon','Formularz kontaktowy','Podłączenie domeny'],0,'Strona www'],
+  ['Strona + chatbot','od 2 000 zł','Najczęstszy wybór: strona i asystent, który od razu obsługuje klientów.',['Wszystko z pakietu Start','Chatbot nauczony Twojej oferty','Zbieranie zapytań na maila','Miesiąc poprawek w cenie'],1,'Czatbot'],
+  ['Agent AI','wycena indywidualna','Dla firm, które chcą oddać AI konkretną, powtarzalną pracę.',['Analiza Twoich procesów','Agent dopasowany do zadań','Połączenie z Twoimi narzędziami','Stała opieka i rozwój'],0,'Agent AI']
+];
+$('#plans').innerHTML=plans.map(([h,pr,p,l,hot,v],i)=>`<article class="plan rv${hot?' hot':''}" style="--d:${i*.1}s">${hot?'<span class="badge">Najczęściej wybierany</span>':''}<h3>${h}</h3><div class="pr${/\d/.test(pr)?'':' txt'}">${pr.replace(/^(od )/,'<small>$1</small>')}</div><p style="color:var(--mut)">${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${hot?'p':'s'}" href="#zamow" data-svc="${v}" data-plan="${h}">Zamów ten pakiet</a></article>`).join('');
+
+const qa=[
+  ['Nie znam się na technologii. Czy to dla mnie?','Tak, właśnie dla Ciebie. Całą techniczną część bierzemy na siebie, a wszystko tłumaczymy normalnym językiem.'],
+  ['Ile trwa zrobienie strony albo chatbota?','Prosta strona to zwykle kilka dni. Chatbot lub agent zależy od tego, ile ma umieć, a dokładny termin podajemy w wycenie.'],
+  ['Czy chatbot nie będzie gadał głupot?','Bot uczy się tylko z informacji o Twojej firmie i ma jasne granice. Jeśli czegoś nie wie, przekazuje sprawę do Ciebie.'],
+  ['Co jeśli później będę chciał coś zmienić?','Nie ma problemu. Zmiany robimy na bieżąco, a w pakiecie ze stroną i chatbotem pierwszy miesiąc poprawek jest w cenie.'],
+  ['Ile kosztuje wycena?','Nic. Rozmowa i wycena są bezpłatne i do niczego Cię nie zobowiązują.']
+];
+$('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ---------- demo czatu w nagłówku (salon Lila) ---------- */
+const convo=[
+  ['u','Dzień dobry, macie jutro wolny termin na strzyżenie?'],
+  ['b','Dzień dobry! Jutro mamy wolne o 11:30 i 16:00. Która godzina pasuje?'],
+  ['u','16:00 będzie super 🙂'],
+  ['b','Zarezerwowane: jutro, 16:00, strzyżenie damskie. Wyślę przypomnienie SMS dzień wcześniej.']
+];
+const box=$('#msgs');
+const put=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;box.appendChild(d);return d};
+if(still){convo.forEach(([c,t])=>put(c,t))}
+else{
+  box.classList.add('anim');
+  let i=0;
+  const next=()=>{
+    if(i>=convo.length){setTimeout(()=>{box.innerHTML='';i=0;next()},6000);return}
+    const [c,t]=convo[i++];
+    if(c==='b'){const w=put('b t','pisze…');setTimeout(()=>{w.remove();put(c,t);setTimeout(next,1400)},900)}
+    else{put(c,t);setTimeout(next,1200)}
+  };
+  next();
+}
+
+/* ---------- animacje przy przewijaniu ---------- */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>10),{passive:true});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  $$('.rv,.route').forEach(el=>io.observe(el));
+}else $$('.rv,.route').forEach(el=>el.classList.add('in'));
+$$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+/* ---------- formularz zamówienia ---------- */
+const F=$('#order');
+const fld={name:$('#f-name'),email:$('#f-email'),phone:$('#f-phone'),company:$('#f-company'),desc:$('#f-desc'),budget:$('#f-budget'),when:$('#f-when'),consent:$('#f-consent')};
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const phoneOk=v=>!v||/^\+?[\d\s()-]{9,}$/.test(v)&&v.replace(/\D/g,'').length>=9;
+const flash=el=>{el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+const setService=v=>{const r=F.querySelector(`input[name="usluga"][value="${v}"]`);if(r){r.checked=true;return r}};
+const getService=()=>(F.querySelector('input[name="usluga"]:checked')||{}).value||'';
+
+/* przyciski "Zamów ten pakiet" / "Zamów: ..." ustawiają usługę */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-svc]');if(!a)return;
+  setService(a.dataset.svc);
+  if(a.dataset.plan&&!fld.desc.value.trim())fld.desc.value='Interesuje mnie pakiet „'+a.dataset.plan+'”. ';
+});
+
+const errs={name:'#e-name',email:'#e-email',phone:'#e-phone',desc:'#e-desc',service:'#e-service',consent:'#e-consent'};
+const showErr=(k,msg)=>{$(errs[k]).textContent=msg;const el=k==='service'?$('#f-service'):fld[k];el.setAttribute('aria-invalid',msg?'true':'false')};
+function validate(){
+  const bad=[];
+  const chk=(k,cond,msg)=>{showErr(k,cond?'':msg);if(!cond)bad.push(k)};
+  chk('name',fld.name.value.trim().length>=2,'Wpisz imię i nazwisko.');
+  chk('email',EMAIL.test(fld.email.value.trim()),'Wpisz poprawny adres e-mail, np. jan@firma.pl.');
+  chk('phone',phoneOk(fld.phone.value.trim()),'Numer wygląda na niepełny (min. 9 cyfr).');
+  chk('service',!!getService(),'Wybierz, czego potrzebujesz.');
+  chk('desc',fld.desc.value.trim().length>=5,'Napisz kilka słów o tym, czego potrzebujesz.');
+  chk('consent',fld.consent.checked,'Zaznacz zgodę, żebyśmy mogli się z Tobą skontaktować.');
+  return bad;
+}
+/* czyść błąd, gdy ktoś poprawi pole */
+F.addEventListener('input',e=>{const k=Object.keys(fld).find(k=>fld[k]===e.target);if(k&&errs[k]&&$(errs[k]).textContent)showErr(k,'');if(e.target.name==='usluga')showErr('service','')});
+F.addEventListener('change',e=>{if(e.target===fld.consent&&fld.consent.checked)showErr('consent','');if(e.target.name==='usluga')showErr('service','')});
+
+/* Wpisz tu adres z Formspree (np. 'https://formspree.io/f/abcdwxyz'), żeby wysyłać bez programu pocztowego. Pusty = mailto. */
+const FORM_ENDPOINT='';
+const MAIL_TO='biuro.versusai@gmail.com';
+
+F.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const bad=validate();
+  if(bad.length){const k=bad[0];(k==='service'?F.querySelector('input[name="usluga"]'):fld[k]).focus();return}
+  const data={
+    'Imię i nazwisko':fld.name.value.trim(),'E-mail':fld.email.value.trim(),'Telefon':fld.phone.value.trim()||'-','Firma':fld.company.value.trim()||'-',
+    'Usługa':getService(),'Budżet':fld.budget.value||'-','Termin':fld.when.value||'-','Opis potrzeb':fld.desc.value.trim(),'Zgoda na kontakt':'tak'
+  };
+  const th=$('#thanks');
+  if(FORM_ENDPOINT){
+    /* ===== TU PODŁĄCZA SIĘ PRAWDZIWY SERWIS FORMULARZY (np. Formspree) ===== */
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok)throw 0;
+      th.innerHTML=`<h3>Dziękujemy, ${esc(data['Imię i nazwisko'].split(' ')[0])}!</h3><p>Zamówienie dotarło. Odezwiemy się w ciągu 24 godzin na adres <strong>${esc(data['E-mail'])}</strong>.</p>`;
+    }catch(_){th.innerHTML='<h3>Ups, coś poszło nie tak.</h3><p>Spróbuj jeszcze raz albo napisz na <a href="mailto:'+MAIL_TO+'">'+MAIL_TO+'</a>.</p>'}
+  }else{
+    const body=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
+    const href='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Zamówienie: '+data['Usługa']+' – '+data['Imię i nazwisko'])+'&body='+encodeURIComponent(body);
+    location.href=href;
+    th.innerHTML=`<h3>Dziękujemy, ${esc(data['Imię i nazwisko'].split(' ')[0])}!</h3><p>Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć w nim „Wyślij”. Odezwiemy się w ciągu 24 godzin.</p><p>Poczta się nie otworzyła? Napisz bezpośrednio na <a href="${href}">${MAIL_TO}</a>.</p>`;
+  }
+  th.classList.add('show');th.focus();
+});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ---------- czatbot ---------- */
+const cb=$('#cb'),fab=$('#cb-fab'),log=$('#cb-log'),quick=$('#cb-quick'),inp=$('#cb-in'),cform=$('#cb-form'),hint=$('#cb-hint'),prog=$('#cb-prog');
+const SERVICES=['Strona www','Czatbot','Agent AI','Automatyzacja','Inne'];
+const BUDGETS=[...fld.budget.options].slice(1).map(o=>o.value);
+const WHENS=[...fld.when.options].slice(1).map(o=>o.value);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+const pick=(list,txt)=>{const t=norm(txt);return list.find(o=>norm(o)===t)||list.find(o=>t.length>2&&norm(o).includes(t))};
+const matchService=t=>{t=norm(t);
+  if(/stron|www|witryn|sklep|landing|wizytowk/.test(t))return 'Strona www';
+  if(/czat|chat|bot|asystent/.test(t))return 'Czatbot';
+  if(/agent/.test(t))return 'Agent AI';
+  if(/automat|integrac|zapier|make|n8n/.test(t))return 'Automatyzacja';
+  if(/inne|cos innego|nie wiem/.test(t))return 'Inne';
+};
+const matchBudget=t=>{const p=pick(BUDGETS,t);if(p)return p;t=norm(t);
+  if(/nie wiem|zobacz|brak|\?/.test(t))return 'Jeszcze nie wiem';
+  const n=parseInt(t.replace(/\s/g,'').replace(/(\d+)k/,'$1000').match(/\d+/)?.[0]||'',10);
+  if(!n)return;const v=n<100?n*1000:n;
+  return v<=2000?BUDGETS[0]:v<=5000?BUDGETS[1]:v<=10000?BUDGETS[2]:BUDGETS[3];
+};
+const matchWhen=t=>{const p=pick(WHENS,t);if(p)return p;t=norm(t);
+  if(/szybk|pilne|asap|teraz|wczoraj|tydzien|tygodni/.test(t))return WHENS[0];
+  if(/miesiac|30 dni|4 tyg/.test(t)&&!/2|3|kilka/.test(t))return WHENS[1];
+  if(/2|3|kilka|kwartal/.test(t))return WHENS[2];
+  if(/pospiech|spokojnie|elastyczn|obojetn|kiedykolwiek/.test(t))return WHENS[3];
+};
+
+const A={}; // odpowiedzi
+const Q={
+  service:{label:'Usługa',ask:()=>'Z czym możemy Ci pomóc? Wybierz jedną z opcji albo napisz własnymi słowami.',quick:SERVICES,
+    parse:t=>matchService(t)||'Inne',fill:v=>{const r=setService(v);showErr('service','');if(r)flash(r.nextElementSibling)}},
+  desc:{label:'Opis potrzeb',ask:()=>({ 'Strona www':'Super! Opowiedz w 1–2 zdaniach o swojej firmie i jakiej strony potrzebujesz.','Czatbot':'Świetny wybór! Na jakie pytania klientów chatbot ma odpowiadać? Napisz krótko, czym się zajmujesz.','Agent AI':'Ciekawe! Jaką powtarzalną pracę chcesz oddać agentowi AI? Opisz ją krótko.','Automatyzacja':'Konkretnie! Które czynności chcesz zautomatyzować i jakich narzędzi używasz?'}[A.service]||'Jasne! Opisz krótko, czego potrzebujesz.'),
+    hint:'Wystarczy jedno, dwa zdania.',parse:t=>t.length>=5?t:null,err:'Napisz proszę trochę więcej, chociaż kilka słów 🙂',fill:v=>{fld.desc.value=v;showErr('desc','');flash(fld.desc)}},
+  budget:{label:'Budżet',ask:()=>'Dzięki! Jaki budżet mniej więcej zakładasz? To tylko orientacyjnie.',quick:BUDGETS,parse:matchBudget,err:'Nie złapałem kwoty. Wybierz proszę jedną z opcji poniżej.',fill:v=>{fld.budget.value=v;flash(fld.budget)}},
+  when:{label:'Termin',ask:()=>'A na kiedy to potrzebne?',quick:WHENS,parse:matchWhen,err:'Wybierz proszę jedną z opcji poniżej.',fill:v=>{fld.when.value=v;flash(fld.when)}},
+  name:{label:'Imię i nazwisko',ask:()=>'Prawie gotowe. Jak się nazywasz? (imię i nazwisko)',hint:'np. Anna Kowalska',parse:t=>t.length>=2&&!/\d|@/.test(t)?t.replace(/\s+/g,' '):null,err:'To nie wygląda na imię. Spróbuj jeszcze raz.',fill:v=>{fld.name.value=v;showErr('name','');flash(fld.name)},type:'text',ac:'name'},
+  email:{label:'E-mail',ask:()=>`Miło mi, ${A.name.split(' ')[0]}! Na jaki adres e-mail wysłać wycenę?`,hint:'np. anna@firma.pl',parse:t=>EMAIL.test(t)?t:null,err:'Ten adres e-mail wygląda na niepoprawny. Sprawdź, czy jest w nim @ i kropka, np. anna@firma.pl.',fill:v=>{fld.email.value=v;showErr('email','');flash(fld.email)},type:'email',ac:'email'},
+  phone:{label:'Telefon',ask:()=>'Ostatnie pytanie: podasz numer telefonu? To nieobowiązkowe, możesz pominąć.',quick:['Pomiń'],hint:'np. 600 123 456',parse:t=>/^pomi|^nie|^brak|^-$/i.test(t)?'':phoneOk(t)?t:null,err:'Ten numer wygląda na niepełny. Wpisz co najmniej 9 cyfr albo kliknij „Pomiń”.',fill:v=>{fld.phone.value=v;showErr('phone','');flash(fld.phone)},type:'tel',ac:'tel'}
+};
+const ORDER=Object.keys(Q);
+let step=null,editing=false,busy=false,started=false;
+
+function bubble(cls,html,text){const d=document.createElement('div');d.className='m '+cls;if(text!=null)d.textContent=text;else d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const user=t=>bubble('u',null,t);
+function bot(html,delay=still?0:650){
+  return new Promise(res=>{
+    busy=true;setInput(false);
+    if(!delay){bubble('b',html);busy=false;return res()}
+    const ty=document.createElement('div');ty.className='cb-typing';ty.setAttribute('aria-hidden','true');ty.innerHTML='<span></span><span></span><span></span>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
+    setTimeout(()=>{ty.remove();bubble('b',html);busy=false;res()},delay);
+  });
+}
+function setQuick(list,cls=''){quick.innerHTML='';list.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=typeof o==='string'?o:o.t;if(o.main)b.className='main';b.style.animationDelay=i*.04+'s';b.onclick=()=>typeof o==='string'?answer(o):o.fn();quick.appendChild(b)})}
+function setInput(on,ph){inp.disabled=!on;cform.querySelector('button').disabled=!on;if(ph)inp.placeholder=ph}
+function progress(){const done=ORDER.filter(k=>k in A).length;prog.style.width=(done/ORDER.length*100)+'%'}
+
+async function ask(k){
+  step=k;const q=Q[k];setQuick([]);hint.textContent='';
+  await bot(esc(q.ask()));
+  setQuick(q.quick||[]);hint.textContent=q.hint||'';
+  inp.type=q.type||'text';inp.autocomplete=q.ac||'off';
+  setInput(true,q.quick&&!q.hint?'Wybierz powyżej albo napisz…':'Napisz odpowiedź…');
+  if(!matchMedia('(pointer:coarse)').matches||!q.quick)inp.focus();
+}
+async function answer(raw){
+  if(busy||!step)return;
+  const t=raw.trim();if(!t)return;
+  user(t);inp.value='';
+  if(step==='summary'){return}
+  const q=Q[step],v=q.parse(t);
+  if(v==null){setQuick([]);await bot(esc(q.err));setQuick(q.quick||[]);setInput(true);inp.focus();return}
+  A[step]=v;q.fill(v);progress();
+  if(editing){editing=false;return summary('Poprawione! Sprawdź jeszcze raz:')}
+  const nxt=ORDER[ORDER.indexOf(step)+1];
+  nxt?ask(nxt):summary('Dziękuję! Oto podsumowanie Twojego zamówienia:');
+}
+async function summary(intro){
+  step='summary';setQuick([]);hint.textContent='';setInput(false,'Wybierz przycisk powyżej');
+  await bot(esc(intro));
+  const d=bubble('b sum','<dl>'+ORDER.map(k=>`<div><dt>${Q[k].label}</dt><dd>${esc(A[k]||'—')}</dd><button type="button" data-fix="${k}" aria-label="Popraw: ${Q[k].label}">Popraw</button></div>`).join('')+'</dl>');
+  d.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>fix(b.dataset.fix));
+  await bot('Wszystko się zgadza? Jeśli coś jest nie tak, kliknij „Popraw” przy danej odpowiedzi.',still?0:400);
+  setQuick([{t:'Wszystko się zgadza ✓',main:1,fn:finish},{t:'Zacznij od nowa',fn:restart}]);
+  quick.querySelector('button').focus();
+}
+function fix(k){if(busy)return;user('Chcę poprawić: '+Q[k].label.toLowerCase());editing=true;ask(k)}
+async function finish(){
+  if(busy)return;user('Wszystko się zgadza');setQuick([]);
+  await bot('Super! Wpisałem wszystko do formularza zamówienia. Zostało Ci tylko <strong>zaznaczyć zgodę na kontakt</strong> i kliknąć <strong>„Wyślij zamówienie”</strong>. Już Cię tam przenoszę…');
+  $('.cb-fab-t').textContent='Wróć do asystenta';
+  step=null;
+  $('#botfilled').classList.add('show');
+  setTimeout(()=>{
+    closeBot(false); /* chowamy okno czatu, żeby nie zasłaniało formularza */
+    $('#order').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+    setTimeout(()=>{fld.consent.focus({preventScroll:true});flash(fld.consent.closest('.consent'))},still?0:700);
+    setQuick([{t:'Wróć do podsumowania',fn:()=>summary('Oto Twoje odpowiedzi:')}]);
+  },still?0:1100);
+}
+async function start(){
+  started=true;log.innerHTML='';for(const k in A)delete A[k];progress();editing=false;
+  await bot('Cześć! 👋 Jestem asystentem <strong>Versus AI</strong>.',still?0:400);
+  await bot('Zadam Ci kilka krótkich pytań i od razu wypełnię za Ciebie formularz zamówienia. Zajmie to około minuty.',still?0:700);
+  ask('service');
+}
+function restart(){if(busy)return;quick.innerHTML='';start()}
+
+let lastFocus=null;
+function openBot(){
+  lastFocus=document.activeElement;cb.hidden=false;document.body.classList.add('cb-open');fab.setAttribute('aria-expanded','true');
+  if(!started)start();else (inp.disabled?(quick.querySelector('button')||$('#cb-close')):inp).focus();
+}
+function closeBot(ret=true){cb.hidden=true;document.body.classList.remove('cb-open');fab.setAttribute('aria-expanded','false');if(ret)(lastFocus&&lastFocus!==document.body?lastFocus:fab).focus()}
+fab.onclick=openBot;
+$$('[data-open-bot]').forEach(b=>b.onclick=openBot);
+$('#cb-close').onclick=()=>closeBot();
+$('#cb-restart').onclick=restart;
+cform.addEventListener('submit',e=>{e.preventDefault();answer(inp.value)});
+cb.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();closeBot()}
+  if(e.key==='Tab'&&matchMedia('(max-width:560px)').matches){ /* na telefonie okno zajmuje cały ekran: trzymaj fokus w środku */
+    const f=[...cb.querySelectorAll('button:not(:disabled),input:not(:disabled),[tabindex="0"]')];const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+/* chowaj przycisk czatu, gdy nachodzi na pola formularza lub okienko podziękowania */
+const fabCheck=()=>{
+  const f=fab.getBoundingClientRect(),m=10;
+  const hit=[...F.querySelectorAll('input:not([type=radio]),textarea,select,.chips label,.consent,.formfoot .btn,.thanks.show')].some(el=>{const r=el.getBoundingClientRect();return r.bottom>f.top-m&&r.top<f.bottom+m&&r.right>f.left-m&&r.left<f.right+m});
+  if(hit&&document.activeElement===fab)return;
+  fab.classList.toggle('away',hit);
+};
+let fabRaf=0;const fabQueue=()=>{if(!fabRaf)fabRaf=requestAnimationFrame(()=>{fabRaf=0;fabCheck()})};
+addEventListener('scroll',fabQueue,{passive:true});addEventListener('resize',fabQueue);F.addEventListener('submit',()=>setTimeout(fabCheck,50));fabCheck();
+}
+</script>
+</body>
+</html>
