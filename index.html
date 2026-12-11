@@ -379,11 +379,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 
   <!--
     FORMULARZ ZAMÓWIENIA
-    Teraz: przycisk "Wyślij" otwiera program pocztowy odwiedzającego z gotową wiadomością (mailto:).
-    Później, gdy będzie prawdziwy serwis formularzy (np. Formspree):
-      1. Załóż formularz na https://formspree.io i skopiuj jego adres, np. https://formspree.io/f/abcdwxyz
-      2. Wpisz go w stałej FORM_ENDPOINT w skrypcie na dole strony (szukaj: FORM_ENDPOINT).
-      Skrypt wyśle wtedy dane bezpośrednio, bez otwierania poczty.
+    Zamówienie leci przez FormSubmit (formsubmit.co) prosto na biuro.versusai@gmail.com, bez programu pocztowego.
+    Pierwsze zamówienie wyśle z FormSubmit na biuro.versusai@gmail.com e-mail aktywacyjny, który trzeba raz potwierdzić.
+    Działa to na prawdziwym adresie strony (GitHub Pages / własna domena), a podgląd w claude.ai blokuje zapytania na zewnątrz, więc tam formularz przechodzi na mailto (otwiera program pocztowy).
   -->
   <form class="of rv" id="order" novalidate aria-labelledby="h-form" style="--d:.1s">
     <h3 id="h-form">Twoje zamówienie</h3>
@@ -444,6 +442,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
       <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="zgoda" required aria-describedby="e-consent"><span>Zgadzam się na kontakt w sprawie mojego zamówienia (e-mailem lub telefonicznie). <span class="req" aria-hidden="true">*</span></span></label>
       <span class="err" id="e-consent"></span>
     </div>
+
+    <!-- pułapka na boty: ludzie tego pola nie widzą, boty je wypełniają -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="f-honey">Nie wypełniaj tego pola</label><input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
 
     <div class="formfoot">
       <small><span class="req">*</span> pola wymagane</small>
@@ -593,9 +594,11 @@ function validate(){
 F.addEventListener('input',e=>{const k=Object.keys(fld).find(k=>fld[k]===e.target);if(k&&errs[k]&&$(errs[k]).textContent)showErr(k,'');if(e.target.name==='usluga')showErr('service','')});
 F.addEventListener('change',e=>{if(e.target===fld.consent&&fld.consent.checked)showErr('consent','');if(e.target.name==='usluga')showErr('service','')});
 
-/* Wpisz tu adres z Formspree (np. 'https://formspree.io/f/abcdwxyz'), żeby wysyłać bez programu pocztowego. Pusty = mailto. */
-const FORM_ENDPOINT='';
+/* Zamówienia wysyłamy przez FormSubmit (bez konta) prosto na skrzynkę biura.
+   Pierwsze zamówienie wyśle z FormSubmit na biuro.versusai@gmail.com e-mail aktywacyjny, który trzeba raz potwierdzić.
+   Działa to na prawdziwym adresie strony (GitHub Pages / własna domena); podgląd w claude.ai blokuje zapytania na zewnątrz, więc tam formularz przechodzi na mailto. */
 const MAIL_TO='biuro.versusai@gmail.com';
+const FORM_ENDPOINT='https://formsubmit.co/ajax/'+MAIL_TO;
 
 F.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -606,18 +609,30 @@ F.addEventListener('submit',async e=>{
     'Usługa':getService(),'Budżet':fld.budget.value||'-','Termin':fld.when.value||'-','Opis potrzeb':fld.desc.value.trim(),'Zgoda na kontakt':'tak'
   };
   const th=$('#thanks');
-  if(FORM_ENDPOINT){
-    /* ===== TU PODŁĄCZA SIĘ PRAWDZIWY SERWIS FORMULARZY (np. Formspree) ===== */
+  const first=esc(data['Imię i nazwisko'].split(' ')[0]);
+  const okMsg=`<h3>Dziękujemy, ${first}!</h3><p>Zamówienie dotarło. Odezwiemy się w ciągu 24 godzin na adres <strong>${esc(data['E-mail'])}</strong>.</p>`;
+  const honey=F.querySelector('[name="_honey"]').value;
+  let sent=false;
+  if(honey){sent=true}/* bot wypełnił pułapkę: udajemy sukces, nic nie wysyłamy */
+  else{
+    const btn=F.querySelector('button[type="submit"]'),btnHTML=btn.innerHTML;
+    btn.disabled=true;btn.textContent='Wysyłam…';
     try{
-      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)});
-      if(!r.ok)throw 0;
-      th.innerHTML=`<h3>Dziękujemy, ${esc(data['Imię i nazwisko'].split(' ')[0])}!</h3><p>Zamówienie dotarło. Odezwiemy się w ciągu 24 godzin na adres <strong>${esc(data['E-mail'])}</strong>.</p>`;
-    }catch(_){th.innerHTML='<h3>Ups, coś poszło nie tak.</h3><p>Spróbuj jeszcze raz albo napisz na <a href="mailto:'+MAIL_TO+'">'+MAIL_TO+'</a>.</p>'}
-  }else{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+        _subject:'Nowe zamówienie ze strony: '+data['Usługa']+' – '+data['Imię i nazwisko'],
+        _template:'table',_captcha:'false',_replyto:data['E-mail'],_honey:honey,...data
+      })});
+      if(r.ok){const j=await r.json();sent=j&&(j.success===true||j.success==='true')}
+    }catch(_){sent=false}
+    btn.disabled=false;btn.innerHTML=btnHTML;
+  }
+  if(sent){th.innerHTML=okMsg}
+  else{
+    /* nie udało się (brak sieci, błąd, blokada podglądu) – otwieramy program pocztowy, żeby nic nie przepadło */
     const body=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
     const href='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Zamówienie: '+data['Usługa']+' – '+data['Imię i nazwisko'])+'&body='+encodeURIComponent(body);
     location.href=href;
-    th.innerHTML=`<h3>Dziękujemy, ${esc(data['Imię i nazwisko'].split(' ')[0])}!</h3><p>Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć w nim „Wyślij”. Odezwiemy się w ciągu 24 godzin.</p><p>Poczta się nie otworzyła? Napisz bezpośrednio na <a href="${href}">${MAIL_TO}</a>.</p>`;
+    th.innerHTML=`<h3>Dziękujemy, ${first}!</h3><p>Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć w nim „Wyślij”. Odezwiemy się w ciągu 24 godzin.</p><p>Poczta się nie otworzyła? Napisz bezpośrednio na <a href="${href}">${MAIL_TO}</a>.</p>`;
   }
   th.classList.add('show');th.focus();
 });

@@ -16,6 +16,6 @@ Kliknij dwa razy plik `index.html`. Strona otworzy się w przeglądarce. Nic nie
 
 ## Formularz zamówienia
 
-Teraz formularz wysyła zamówienie przez `mailto:`, czyli otwiera program pocztowy odwiedzającego z gotową wiadomością na adres biuro.versusai@gmail.com.
+Formularz wysyła zamówienie przez [FormSubmit](https://formsubmit.co) prosto na adres biuro.versusai@gmail.com, bez otwierania programu pocztowego odwiedzającego. Jeśli wysyłka się nie uda, formularz otwiera program pocztowy z gotową wiadomością (`mailto:`), żeby nic nie przepadło.
 
-Żeby formularz wysyłał dane sam, bez otwierania poczty, wystarczy założyć formularz na [Formspree](https://formspree.io) i wpisać jego adres w stałej `FORM_ENDPOINT` na dole pliku `index.html` (np. `const FORM_ENDPOINT='https://formspree.io/f/abcdwxyz';`).
+Pierwsze zamówienie wyśle z FormSubmit na biuro.versusai@gmail.com e-mail aktywacyjny, który trzeba raz potwierdzić. Działa to na prawdziwym adresie strony (GitHub Pages / własna domena), a podgląd w claude.ai blokuje zapytania na zewnątrz, więc tam formularz przechodzi na mailto.
