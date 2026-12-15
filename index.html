@@ -191,6 +191,14 @@ textarea{min-height:120px;resize:vertical}
 .chips label:hover>span{border-color:var(--cyan);color:var(--ink)}
 .chips input:checked+span{background:var(--grad);border-color:transparent;color:#04121f;font-weight:600}
 .chips input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.chips input[type=checkbox]:checked+span::before{content:"✓ "}
+.chips legend .opt{font-weight:400}
+.est{flex-basis:100%;display:none;margin-top:6px;font-size:14px;color:var(--mut)}
+.est.show{display:block}
+.est strong{color:var(--cyan);font-weight:600}
+.cb-quick button[aria-pressed="true"]{background:var(--cyan);color:#04121f;font-weight:600}
+.cb-quick button[aria-pressed="true"]::before{content:"✓ "}
+.cb-quick button:disabled{opacity:.45;cursor:default;transform:none}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);font-weight:400;cursor:pointer}
 .consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--cyan);padding:0}
 .err{color:var(--err);font-size:13px;font-weight:500;min-height:0}
@@ -516,12 +524,13 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
     </label>
 
     <fieldset class="chips full" id="f-service" aria-describedby="e-service">
-      <legend>Usługa <span class="req" aria-hidden="true">*</span></legend>
-      <label><input type="radio" name="usluga" value="Strona www" required><span>Strona www</span></label>
-      <label><input type="radio" name="usluga" value="Czatbot"><span>Czatbot</span></label>
-      <label><input type="radio" name="usluga" value="Agent AI"><span>Agent AI</span></label>
-      <label><input type="radio" name="usluga" value="Automatyzacja"><span>Automatyzacja</span></label>
-      <label><input type="radio" name="usluga" value="Inne"><span>Inne</span></label>
+      <legend>Usługi <span class="req" aria-hidden="true">*</span> <span class="opt">(możesz wybrać kilka)</span></legend>
+      <label><input type="checkbox" name="usluga" value="Strona www"><span>Strona www</span></label>
+      <label><input type="checkbox" name="usluga" value="Czatbot"><span>Czatbot</span></label>
+      <label><input type="checkbox" name="usluga" value="Agent AI"><span>Agent AI</span></label>
+      <label><input type="checkbox" name="usluga" value="Automatyzacja"><span>Automatyzacja</span></label>
+      <label><input type="checkbox" name="usluga" value="Inne"><span>Inne</span></label>
+      <p class="est" id="f-est" aria-live="polite"></p>
       <span class="err" id="e-service" style="flex-basis:100%"></span>
     </fieldset>
 
@@ -634,8 +643,8 @@ if(EN){
   'Nie lubisz formularzy? Asystent zada Ci kilka prostych pytań i sam wszystko wpisze.':'Not a fan of forms? Our assistant will ask you a few simple questions and fill everything in for you.',
   'Wypełnij z asystentem':'Fill in with the assistant','Wolisz napisać od razu?':'Prefer to write straight away?','Napisz na WhatsAppie':'Message us on WhatsApp',
   'Twoje zamówienie':'Your order','Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.':'The assistant has filled in the form. Check the details, tick the consent box and click “Send order”.',
-  'Imię i nazwisko':'Full name','Telefon':'Phone','(opcjonalnie)':'(optional)','Firma':'Company','Usługa':'Service',
-  'Strona www':'Website','Czatbot':'Chatbot','Automatyzacja':'Automation','Inne':'Other','Opis potrzeb':'What you need',
+  'Imię i nazwisko':'Full name','Telefon':'Phone','(opcjonalnie)':'(optional)','(możesz wybrać kilka)':'(choose one or more)','Firma':'Company','Usługa':'Service',
+  'Strona www':'Website','Czatbot':'Chatbot','Agent AI':'AI agent','Automatyzacja':'Automation','Inne':'Other','Opis potrzeb':'What you need',
   'Np. prowadzę salon kosmetyczny i chcę, żeby klientki mogły same umawiać wizyty przez stronę.':'E.g. I run a beauty salon and want clients to be able to book appointments on the website themselves.',
   'Budżet':'Budget','Wybierz…':'Choose…','do 2 000 zł':'up to 2,000 PLN','2 000 – 5 000 zł':'2,000 – 5,000 PLN','5 000 – 10 000 zł':'5,000 – 10,000 PLN','powyżej 10 000 zł':'over 10,000 PLN','Jeszcze nie wiem':'Not sure yet',
   'Termin':'Timeline','Jak najszybciej':'As soon as possible','W ciągu miesiąca':'Within a month','1–3 miesiące':'1–3 months','Bez pośpiechu':'No rush',
@@ -792,8 +801,24 @@ const fld={name:$('#f-name'),email:$('#f-email'),phone:$('#f-phone'),company:$('
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const phoneOk=v=>!v||/^\+?[\d\s()-]{9,}$/.test(v)&&v.replace(/\D/g,'').length>=9;
 const flash=el=>{el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
-const setService=v=>{const r=F.querySelector(`input[name="usluga"][value="${v}"]`);if(r){r.checked=true;return r}};
-const getService=()=>(F.querySelector('input[name="usluga"]:checked')||{}).value||'';
+/* usługi: można zaznaczyć kilka; wartości zostają po polsku (tak przychodzą w mailu) */
+const setService=v=>{const r=F.querySelector(`input[name="usluga"][value="${v}"]`);if(r){r.checked=true;updEst();return r}};
+const getServices=()=>[...F.querySelectorAll('input[name="usluga"]:checked')].map(r=>r.value);
+const getService=()=>getServices().join(', ');
+/* orientacyjna wycena dla zestawu usług (na podstawie pakietów z cennika) */
+function estimate(list,lang=LANG){
+  const en=lang==='en',has=v=>list.includes(v);
+  const custom=['Agent AI','Automatyzacja'].filter(has);
+  let base='';
+  if(has('Czatbot'))base=en?'from 2,000 PLN (Website + chatbot package)':'od 2 000 zł (pakiet Strona + chatbot)';
+  else if(has('Strona www'))base=en?'from 1,000 PLN (Start package)':'od 1 000 zł (pakiet Start)';
+  const cl=custom.map(v=>en?{'Agent AI':'AI agent','Automatyzacja':'automation'}[v]:v).join(', ');
+  const cu=custom.length?(en?'custom quote for '+cl:'wycena indywidualna: '+cl):'';
+  if(base&&cu)return base+' + '+cu;
+  return base||cu||(list.length?(en?'custom quote':'wycena indywidualna'):'');
+}
+function updEst(){const e=$('#f-est'),l=getServices();e.innerHTML=l.length?T('Orientacyjna wycena: ','Estimated price: ')+'<strong>'+esc(estimate(l))+'</strong>':'';e.classList.toggle('show',!!l.length)}
+F.addEventListener('change',e=>{if(e.target.name==='usluga')updEst()});
 
 /* przyciski "Zamów ten pakiet" / "Zamów: ..." ustawiają usługę */
 document.addEventListener('click',e=>{
@@ -1002,9 +1027,7 @@ if(EN){IND.splice(0,IND.length,...IND_EN);IND_ANY.i=IND_ANY_EN.i}
   go.onclick=()=>{
     const p=picked();
     if(!p.length){$('#ind-cnt').innerHTML=T('<strong>Najpierw zaznacz co najmniej jeden pomysł</strong>, klikając kafelek powyżej.','<strong>First select at least one idea</strong> by clicking a tile above.');box.querySelector('.idea')?.focus();return}
-    const cnt={};p.forEach(b=>cnt[b.dataset.s]=(cnt[b.dataset.s]||0)+1);
-    const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
-    const r=setService(best);showErr('service','');if(r)flash(r.nextElementSibling);
+    [...new Set(p.map(b=>b.dataset.s))].forEach(v=>{const r=setService(v);if(r)flash(r.nextElementSibling)});showErr('service','');
     const br=cur===IND_ANY?(label||T('inna','other')):cur.t;
     const txt=T('Branża: ','Industry: ')+br+'.\n'+T('Interesuje mnie:','I’m interested in:')+'\n'+p.map(b=>'- '+b.dataset.t+' ('+T('ok. '+b.dataset.h+' h tygodniowo','approx. '+b.dataset.h+' h a week')+')').join('\n');
     const old=fld.desc.value.trim().replace(/^(Branża|Industry):[\s\S]*?(\n\n|$)/,'').trim();
@@ -1021,7 +1044,7 @@ function validate(){
   chk('name',fld.name.value.trim().length>=2,T('Wpisz imię i nazwisko.','Please enter your full name.'));
   chk('email',EMAIL.test(fld.email.value.trim()),T('Wpisz poprawny adres e-mail, np. jan@firma.pl.','Please enter a valid email address, e.g. john@company.com.'));
   chk('phone',phoneOk(fld.phone.value.trim()),T('Numer wygląda na niepełny (min. 9 cyfr).','This number looks incomplete (at least 9 digits).'));
-  chk('service',!!getService(),T('Wybierz, czego potrzebujesz.','Please choose what you need.'));
+  chk('service',getServices().length>0,T('Wybierz co najmniej jedną usługę.','Please choose at least one service.'));
   chk('desc',fld.desc.value.trim().length>=5,T('Napisz kilka słów o tym, czego potrzebujesz.','Please write a few words about what you need.'));
   chk('consent',fld.consent.checked,T('Zaznacz zgodę, żebyśmy mogli się z Tobą skontaktować.','Please tick the consent box so we can contact you.'));
   return bad;
@@ -1042,7 +1065,7 @@ F.addEventListener('submit',async e=>{
   if(bad.length){const k=bad[0];(k==='service'?F.querySelector('input[name="usluga"]'):fld[k]).focus();return}
   const data={
     'Imię i nazwisko':fld.name.value.trim(),'E-mail':fld.email.value.trim(),'Telefon':fld.phone.value.trim()||'-','Firma':fld.company.value.trim()||'-',
-    'Usługa':getService(),'Budżet':fld.budget.value||'-','Termin':fld.when.value||'-','Opis potrzeb':fld.desc.value.trim(),'Zgoda na kontakt':'tak','Język strony':EN?'angielski (EN)':'polski'
+    'Usługi':getService(),'Wycena orientacyjna':estimate(getServices(),'pl'),'Budżet':fld.budget.value||'-','Termin':fld.when.value||'-','Opis potrzeb':fld.desc.value.trim(),'Zgoda na kontakt':'tak','Język strony':EN?'angielski (EN)':'polski'
   };
   const th=$('#thanks');
   const first=esc(data['Imię i nazwisko'].split(' ')[0]);
@@ -1055,7 +1078,7 @@ F.addEventListener('submit',async e=>{
     btn.disabled=true;btn.textContent=T('Wysyłam…','Sending…');
     try{
       const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
-        _subject:'Nowe zamówienie ze strony: '+data['Usługa']+' – '+data['Imię i nazwisko'],
+        _subject:'Nowe zamówienie ze strony: '+data['Usługi']+' – '+data['Imię i nazwisko'],
         _template:'table',_captcha:'false',_replyto:data['E-mail'],_honey:honey,...data
       })});
       if(r.ok){const j=await r.json();sent=j&&(j.success===true||j.success==='true')}
@@ -1066,7 +1089,7 @@ F.addEventListener('submit',async e=>{
   else{
     /* nie udało się (brak sieci, błąd, blokada podglądu) – otwieramy program pocztowy, żeby nic nie przepadło */
     const body=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
-    const href='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Zamówienie: '+data['Usługa']+' – '+data['Imię i nazwisko'])+'&body='+encodeURIComponent(body);
+    const href='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Zamówienie: '+data['Usługi']+' – '+data['Imię i nazwisko'])+'&body='+encodeURIComponent(body);
     location.href=href;
     th.innerHTML=T(`<h3>Dziękujemy, ${first}!</h3><p>Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć w nim „Wyślij”. Odezwiemy się w ciągu 24 godzin.</p><p>Poczta się nie otworzyła? Napisz bezpośrednio na <a href="${href}">${MAIL_TO}</a>.</p>`,`<h3>Thank you, ${first}!</h3><p>We’ve opened your email app with a ready-made message. Just click “Send” there. We’ll get back to you within 24 hours.</p><p>Email app didn’t open? Write to us directly at <a href="${href}">${MAIL_TO}</a>.</p>`);
   }
@@ -1083,15 +1106,17 @@ const WHENS=[...fld.when.options].slice(1).map(o=>o.value);
 const SVC_L=SERVICES.map(v=>F.querySelector(`input[name="usluga"][value="${v}"]+span`).textContent);
 const BUDGET_L=[...fld.budget.options].slice(1).map(o=>o.textContent);
 const WHEN_L=[...fld.when.options].slice(1).map(o=>o.textContent);
-const lab=(k,v)=>{const m={service:[SERVICES,SVC_L],budget:[BUDGETS,BUDGET_L],when:[WHENS,WHEN_L]}[k];return m&&m[0].includes(v)?m[1][m[0].indexOf(v)]:v};
+const lab=(k,v)=>{if(Array.isArray(v))return v.map(x=>lab(k,x)).join(', ');const m={service:[SERVICES,SVC_L],budget:[BUDGETS,BUDGET_L],when:[WHENS,WHEN_L]}[k];return m&&m[0].includes(v)?m[1][m[0].indexOf(v)]:v};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 const pick=(list,txt,labels=list)=>{const t=norm(txt);let i=labels.findIndex(o=>norm(o)===t);if(i<0)i=labels.findIndex(o=>t.length>2&&norm(o).includes(t));return i<0?undefined:list[i]};
-const matchService=t=>{t=norm(t);
-  if(/stron|www|witryn|sklep|landing|wizytowk|website|site|web|shop|store|page/.test(t))return 'Strona www';
-  if(/czat|chat|bot|asystent|assistant/.test(t))return 'Czatbot';
-  if(/agent/.test(t))return 'Agent AI';
-  if(/automat|integrac|integrat|zapier|make|n8n/.test(t))return 'Automatyzacja';
-  if(/inne|cos innego|nie wiem|other|something else|not sure|don.?t know/.test(t))return 'Inne';
+/* rozpoznaje jedną lub kilka usług z odpowiedzi, np. „strona i chatbot” */
+const matchServices=t=>{t=norm(t);const r=[];
+  if(/stron|www|witryn|sklep|landing|wizytowk|website|site|web|shop|store|page/.test(t))r.push('Strona www');
+  if(/czat|chat|bot|asystent|assistant/.test(t))r.push('Czatbot');
+  if(/agent/.test(t))r.push('Agent AI');
+  if(/automat|integrac|integrat|zapier|make|n8n/.test(t))r.push('Automatyzacja');
+  if(/inne|cos innego|nie wiem|other|something else|not sure|don.?t know/.test(t))r.push('Inne');
+  return r;
 };
 const matchBudget=t=>{const p=pick(BUDGETS,t,BUDGET_L);if(p)return p;t=norm(t);
   if(/nie wiem|zobacz|brak|not sure|don.?t know|no idea|unsure|\?/.test(t))return 'Jeszcze nie wiem';
@@ -1108,9 +1133,9 @@ const matchWhen=t=>{const p=pick(WHENS,t,WHEN_L);if(p)return p;t=norm(t);
 
 const A={}; // odpowiedzi
 const Q={
-  service:{label:T('Usługa','Service'),ask:()=>T('Z czym możemy Ci pomóc? Wybierz jedną z opcji albo napisz własnymi słowami.','What can we help you with? Pick one of the options or describe it in your own words.'),quick:SVC_L,
-    parse:t=>matchService(t)||'Inne',fill:v=>{const r=setService(v);showErr('service','');if(r)flash(r.nextElementSibling)}},
-  desc:{label:T('Opis potrzeb','What you need'),ask:()=>(EN?{ 'Strona www':'Great! Tell us in 1–2 sentences about your business and what kind of website you need.','Czatbot':'Great choice! What customer questions should the chatbot answer? Briefly tell us what you do.','Agent AI':'Interesting! What repetitive work would you like to hand over to an AI agent? Describe it briefly.','Automatyzacja':'Nice and practical! Which tasks would you like to automate, and what tools do you use?'}:{ 'Strona www':'Super! Opowiedz w 1–2 zdaniach o swojej firmie i jakiej strony potrzebujesz.','Czatbot':'Świetny wybór! Na jakie pytania klientów chatbot ma odpowiadać? Napisz krótko, czym się zajmujesz.','Agent AI':'Ciekawe! Jaką powtarzalną pracę chcesz oddać agentowi AI? Opisz ją krótko.','Automatyzacja':'Konkretnie! Które czynności chcesz zautomatyzować i jakich narzędzi używasz?'})[A.service]||T('Jasne! Opisz krótko, czego potrzebujesz.','Sure! Briefly describe what you need.'),
+  service:{label:T('Usługi','Services'),multi:true,ask:()=>T('Z czym możemy Ci pomóc? Zaznacz jedną lub kilka opcji i kliknij „Dalej”. Możesz też napisać własnymi słowami.','What can we help you with? Select one or more options and click “Next”. You can also describe it in your own words.'),quick:SVC_L,
+    parse:t=>{const r=matchServices(t);return r.length?r:['Inne']},fill:v=>{F.querySelectorAll('input[name="usluga"]').forEach(r=>{r.checked=v.includes(r.value);if(r.checked)flash(r.nextElementSibling)});updEst();showErr('service','')}},
+  desc:{label:T('Opis potrzeb','What you need'),ask:()=>(EN?{ 'Strona www':'Great! Tell us in 1–2 sentences about your business and what kind of website you need.','Czatbot':'Great choice! What customer questions should the chatbot answer? Briefly tell us what you do.','Agent AI':'Interesting! What repetitive work would you like to hand over to an AI agent? Describe it briefly.','Automatyzacja':'Nice and practical! Which tasks would you like to automate, and what tools do you use?'}:{ 'Strona www':'Super! Opowiedz w 1–2 zdaniach o swojej firmie i jakiej strony potrzebujesz.','Czatbot':'Świetny wybór! Na jakie pytania klientów chatbot ma odpowiadać? Napisz krótko, czym się zajmujesz.','Agent AI':'Ciekawe! Jaką powtarzalną pracę chcesz oddać agentowi AI? Opisz ją krótko.','Automatyzacja':'Konkretnie! Które czynności chcesz zautomatyzować i jakich narzędzi używasz?'})[A.service.length===1?A.service[0]:'']||(A.service.length>1?T('Super! Opowiedz w 1–2 zdaniach o swojej firmie i czego potrzebujesz przy: '+lab('service',A.service)+'.','Great! Tell us in 1–2 sentences about your business and what you need for: '+lab('service',A.service)+'.'):T('Jasne! Opisz krótko, czego potrzebujesz.','Sure! Briefly describe what you need.')),
     hint:T('Wystarczy jedno, dwa zdania.','One or two sentences is enough.'),parse:t=>t.length>=5?t:null,err:T('Napisz proszę trochę więcej, chociaż kilka słów 🙂','Could you write a little more, even just a few words? 🙂'),fill:v=>{fld.desc.value=v;showErr('desc','');flash(fld.desc)}},
   budget:{label:T('Budżet','Budget'),ask:()=>T('Dzięki! Jaki budżet mniej więcej zakładasz? To tylko orientacyjnie.','Thanks! Roughly what budget do you have in mind? It’s just a ballpark.'),quick:BUDGET_L,parse:matchBudget,err:T('Nie złapałem kwoty. Wybierz proszę jedną z opcji poniżej.','I didn’t catch the amount. Please choose one of the options below.'),fill:v=>{fld.budget.value=v;flash(fld.budget)}},
   when:{label:T('Termin','Timeline'),ask:()=>T('A na kiedy to potrzebne?','And when do you need it by?'),quick:WHEN_L,parse:matchWhen,err:T('Wybierz proszę jedną z opcji poniżej.','Please choose one of the options below.'),fill:v=>{fld.when.value=v;flash(fld.when)}},
@@ -1132,13 +1157,24 @@ function bot(html,delay=still?0:650){
   });
 }
 function setQuick(list,cls=''){quick.innerHTML='';list.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=typeof o==='string'?o:o.t;if(o.main)b.className='main';b.style.animationDelay=i*.04+'s';b.onclick=()=>typeof o==='string'?answer(o):o.fn();quick.appendChild(b)})}
+/* przyciski wielokrotnego wyboru (usługi): klikasz kilka, potem „Dalej” */
+function multiQuick(k){
+  const q=Q[k],vals=SERVICES,pre=A[k]||getServices();quick.innerHTML='';
+  const next=document.createElement('button');next.type='button';next.className='main';next.textContent=T('Dalej ✓','Next ✓');
+  const sel=()=>[...quick.querySelectorAll('[aria-pressed="true"]')];
+  const upd=()=>{next.disabled=!sel().length};
+  q.quick.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.v=vals[i];b.setAttribute('aria-pressed',String(pre.includes(vals[i])));b.style.animationDelay=i*.04+'s';
+    b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));upd()};quick.appendChild(b)});
+  next.onclick=()=>{const s=sel();if(s.length)answer(s.map(b=>b.textContent).join(', '))};
+  quick.appendChild(next);upd();
+}
 function setInput(on,ph){inp.disabled=!on;cform.querySelector('button').disabled=!on;if(ph)inp.placeholder=ph}
 function progress(){const done=ORDER.filter(k=>k in A).length;prog.style.width=(done/ORDER.length*100)+'%'}
 
 async function ask(k){
   step=k;const q=Q[k];setQuick([]);hint.textContent='';
   await bot(esc(q.ask()));
-  setQuick(q.quick||[]);hint.textContent=q.hint||'';
+  if(q.multi)multiQuick(k);else setQuick(q.quick||[]);hint.textContent=q.hint||'';
   inp.type=q.type||'text';inp.autocomplete=q.ac||'off';
   setInput(true,q.quick&&!q.hint?T('Wybierz powyżej albo napisz…','Choose above or type…'):T('Napisz odpowiedź…','Type your answer…'));
   if(!matchMedia('(pointer:coarse)').matches||!q.quick)inp.focus();
@@ -1149,7 +1185,7 @@ async function answer(raw){
   user(t);inp.value='';
   if(step==='summary'){return}
   const q=Q[step],v=q.parse(t);
-  if(v==null){setQuick([]);await bot(esc(q.err));setQuick(q.quick||[]);setInput(true);inp.focus();return}
+  if(v==null){setQuick([]);await bot(esc(q.err));q.multi?multiQuick(step):setQuick(q.quick||[]);setInput(true);inp.focus();return}
   A[step]=v;q.fill(v);progress();
   if(editing){editing=false;return summary(T('Poprawione! Sprawdź jeszcze raz:','Updated! Please check once more:'))}
   const nxt=ORDER[ORDER.indexOf(step)+1];
@@ -1158,7 +1194,7 @@ async function answer(raw){
 async function summary(intro){
   step='summary';setQuick([]);hint.textContent='';setInput(false,T('Wybierz przycisk powyżej','Choose a button above'));
   await bot(esc(intro));
-  const d=bubble('b sum','<dl>'+ORDER.map(k=>`<div><dt>${Q[k].label}</dt><dd>${esc(A[k]?lab(k,A[k]):'—')}</dd><button type="button" data-fix="${k}" aria-label="${T('Popraw','Edit')}: ${Q[k].label}">${T('Popraw','Edit')}</button></div>`).join('')+'</dl>');
+  const d=bubble('b sum','<dl>'+ORDER.map(k=>`<div><dt>${Q[k].label}</dt><dd>${esc(A[k]?lab(k,A[k]):'—')}</dd><button type="button" data-fix="${k}" aria-label="${T('Popraw','Edit')}: ${Q[k].label}">${T('Popraw','Edit')}</button></div>`+(k==='service'&&A.service?`<div><dt>${T('Orientacyjna wycena','Estimated price')}</dt><dd>${esc(estimate(A.service))}</dd></div>`:'')).join('')+'</dl>');
   d.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>fix(b.dataset.fix));
   await bot(T('Wszystko się zgadza? Jeśli coś jest nie tak, kliknij „Popraw” przy danej odpowiedzi.','Is everything correct? If something’s wrong, click “Edit” next to that answer.'),still?0:400);
   setQuick([{t:T('Wszystko się zgadza ✓','All correct ✓'),main:1,fn:finish},{t:T('Zacznij od nowa','Start over'),fn:restart}]);
@@ -1208,7 +1244,7 @@ cb.addEventListener('keydown',e=>{
 /* chowaj przycisk czatu, gdy nachodzi na pola formularza lub okienko podziękowania */
 const fabCheck=()=>{
   const f=fab.getBoundingClientRect(),m=10;
-  const hit=[...F.querySelectorAll('input:not([type=radio]),textarea,select,.chips label,.consent,.formfoot .btn,.thanks.show')].some(el=>{const r=el.getBoundingClientRect();return r.bottom>f.top-m&&r.top<f.bottom+m&&r.right>f.left-m&&r.left<f.right+m});
+  const hit=[...F.querySelectorAll('input:not([type=radio]):not([name=usluga]),textarea,select,.chips label,.consent,.formfoot .btn,.thanks.show')].some(el=>{const r=el.getBoundingClientRect();return r.bottom>f.top-m&&r.top<f.bottom+m&&r.right>f.left-m&&r.left<f.right+m});
   if(hit&&document.activeElement===fab)return;
   fab.classList.toggle('away',hit);
   $('.wa-fab')?.classList.toggle('away',hit);
