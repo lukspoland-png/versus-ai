@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('versus-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
 <style>
 /* VOICE a young AI studio introducing itself, confident but friendly
    IDEA the logo's glowing network of nodes: every service is a node, the process is a line between them
@@ -315,6 +315,12 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 .wa-direct svg{width:20px;height:20px}
 .wa-off{display:none!important}
 
+/* przełącznik języka */
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:99px;background:rgba(15,23,41,.7)}
+.lang button{min-width:40px;min-height:34px;padding:0 10px;border:0;border-radius:99px;background:transparent;color:var(--mut);font:600 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background-color .2s,color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--grad);color:#04121f}
+
 /* responsive */
 @media(max-width:980px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}.plans{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}.order{grid-template-columns:minmax(0,1fr)}.order aside{position:static}}
 @media(max-width:800px){.hero{background:rgba(10,15,29,.6)}.hero .wrap,.faqgrid,.head,.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:430px}.links a:not(.btn){display:none}.head{margin-bottom:32px}}
@@ -325,7 +331,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
   .stage{min-height:0;padding:44px 0 20px}
   form.of{grid-template-columns:minmax(0,1fr)}
   .cta .btn{flex:1 1 100%}
-  .links .btn{padding:0 14px;font-size:15px}
+  .links .btn{padding:0 14px;font-size:15px;white-space:nowrap}
+  .links{gap:8px}.lang button{min-width:34px;padding:0 7px}
   .brand{font-size:18px}
   .trust{gap:16px 24px}.trust strong{font-size:24px}
   .cb-fab{right:14px;bottom:14px;height:62px;width:62px;padding:0;justify-content:center}
@@ -351,6 +358,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
   <a class="brand" href="#top" aria-label="Versus AI, na górę strony"><i aria-hidden="true"></i>Versus <b>AI</b></a>
   <div class="links">
     <a href="#uslugi">Usługi</a><a href="#branza">Twoja branża</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a>
+    <div class="lang" role="group" aria-label="Język strony / Language"><button type="button" data-lang="pl" lang="pl" aria-pressed="true" aria-label="Polski">PL</button><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div>
     <a class="btn p" href="#zamow">Zamów wycenę</a>
   </div>
 </div></nav>
@@ -569,6 +577,64 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- język strony (PL domyślnie, EN po kliknięciu przełącznika; wybór zapamiętany w przeglądarce) ---------- */
+const LANG=document.documentElement.lang==='en'?'en':'pl', EN=LANG==='en';
+const T=(pl,en)=>EN?en:pl;
+/* opcje list w formularzu: wartość zostaje po polsku (tak przychodzi w mailu), napis może być po angielsku */
+$$('#order option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent});
+if(EN){
+  const D={
+  'Przejdź do treści':'Skip to content','Menu główne':'Main menu','Versus AI, na górę strony':'Versus AI, back to top',
+  'Usługi':'Services','Twoja branża':'Your industry','Jak pracujemy':'How we work','Cennik':'Pricing','Pytania':'FAQ','Zamów wycenę':'Get a quote',
+  'Nowość':'New','Darmowa wycena w 24 godziny':'Free quote within 24 hours','Twoja firma.':'Your business.','Wsparta przez':'Powered by',
+  'Robimy strony internetowe, chatboty i agentów AI, które pracują za Ciebie: odpowiadają klientom o każdej porze i zdejmują z Ciebie nudną robotę. Bez technicznego żargonu, krok po kroku.':'We build websites, chatbots and AI agents that work for you: they answer customers around the clock and take the boring tasks off your plate. No tech jargon, one step at a time.',
+  'Zamów bezpłatną wycenę':'Get a free quote','Porozmawiaj z asystentem':'Chat with our assistant',
+  'na odpowiedź i wycenę':'to reply with a quote','kilka dni':'a few days','do gotowej strony':'to a finished website','tyle pracuje Twój chatbot':'your chatbot is on duty',
+  'przykład chatbota':'chatbot example','Przykładowa rozmowa klienta z chatbotem na stronie salonu fryzjerskiego':'Sample conversation between a customer and a hair salon chatbot',
+  'Asystent salonu Lila':'Lila Salon assistant','● online, odpowiada od razu':'● online, replies instantly','Napisz wiadomość…':'Type a message…',
+  'Co możemy dla Ciebie zrobić':'What we can do for you','Cztery rzeczy, w których AI naprawdę oszczędza czas i pieniądze małej firmy. Możesz wziąć jedną albo połączyć je w całość.':'Four areas where AI genuinely saves a small business time and money. Pick one, or combine them into a complete setup.',
+  'Dla Twojej branży':'For your industry','Wpisz, czym się zajmujesz':'Tell us what you do',
+  'Pokażemy Ci konkretne rzeczy, które AI może robić w Twojej firmie. Zaznacz te, które Ci się przydadzą, a przygotujemy propozycję.':'We’ll show you specific things AI can do in your business. Tick the ones you’d find useful and we’ll put together a proposal.',
+  'np. fryzjer, sklep internetowy, warsztat…':'e.g. hairdresser, online shop, car repair…','Popularne branże':'Popular industries',
+  'Kliknij kafelek, żeby go zaznaczyć.':'Click a tile to select it.','tygodniowo do odzyskania':'a week to win back',
+  'Zaznacz pomysły, a przygotujemy dla Ciebie konkretną propozycję.':'Select the ideas you like and we’ll prepare a tailored proposal.','Poproś o propozycję':'Request a proposal',
+  'Proces':'Process','Jak wygląda współpraca':'How working with us looks','Prosto i bez niespodzianek. Na każdym etapie widzisz, co się dzieje, i nic nie idzie dalej bez Twojej zgody.':'Simple, with no surprises. You can see what’s happening at every stage, and nothing moves forward without your approval.',
+  'Pakiety na start':'Starter packages','Każdy projekt wyceniamy indywidualnie. Poniżej orientacyjne widełki, żebyś wiedział, czego się spodziewać.':'Every project is quoted individually. Below are rough price ranges so you know what to expect.',
+  'Ceny są przykładowe, do uzupełnienia przed publikacją strony.':'Prices are examples only and will be finalised before the site goes live.',
+  'Częste pytania':'Frequently asked questions','Nie ma tu Twojego pytania? Zapytaj naszego asystenta albo napisz w formularzu.':'Can’t find your question? Ask our assistant or send it through the form.',
+  'Zamów':'Order','Formularz zamówienia':'Order form','Opisz, czego potrzebujesz. Odezwiemy się w ciągu 24 godzin z pomysłem i wyceną. Rozmowa i wycena nic nie kosztują.':'Tell us what you need. We’ll get back to you within 24 hours with an idea and a quote. The consultation and quote are free.',
+  'Wypełnij formularz':'Fill in the form','albo pozwól, żeby zrobił to za Ciebie nasz asystent.':'or let our assistant do it for you.',
+  'Dostajesz wycenę':'Get your quote','i propozycję terminu na krótką rozmowę.':'along with a suggested time for a short call.',
+  'Startujemy':'We get started',', gdy wszystko jest dla Ciebie jasne.':' once everything is clear to you.',
+  'Nie lubisz formularzy? Asystent zada Ci kilka prostych pytań i sam wszystko wpisze.':'Not a fan of forms? Our assistant will ask you a few simple questions and fill everything in for you.',
+  'Wypełnij z asystentem':'Fill in with the assistant','Wolisz napisać od razu?':'Prefer to write straight away?','Napisz na WhatsAppie':'Message us on WhatsApp',
+  'Twoje zamówienie':'Your order','Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.':'The assistant has filled in the form. Check the details, tick the consent box and click “Send order”.',
+  'Imię i nazwisko':'Full name','Telefon':'Phone','(opcjonalnie)':'(optional)','Firma':'Company','Usługa':'Service',
+  'Strona www':'Website','Czatbot':'Chatbot','Automatyzacja':'Automation','Inne':'Other','Opis potrzeb':'What you need',
+  'Np. prowadzę salon kosmetyczny i chcę, żeby klientki mogły same umawiać wizyty przez stronę.':'E.g. I run a beauty salon and want clients to be able to book appointments on the website themselves.',
+  'Budżet':'Budget','Wybierz…':'Choose…','do 2 000 zł':'up to 2,000 PLN','2 000 – 5 000 zł':'2,000 – 5,000 PLN','5 000 – 10 000 zł':'5,000 – 10,000 PLN','powyżej 10 000 zł':'over 10,000 PLN','Jeszcze nie wiem':'Not sure yet',
+  'Termin':'Timeline','Jak najszybciej':'As soon as possible','W ciągu miesiąca':'Within a month','1–3 miesiące':'1–3 months','Bez pośpiechu':'No rush',
+  'Zgadzam się na kontakt w sprawie mojego zamówienia (e-mailem lub telefonicznie).':'I agree to be contacted about my order (by email or phone).',
+  'Nie wypełniaj tego pola':'Leave this field empty','pola wymagane':'required fields','Wyślij zamówienie':'Send order',
+  'Strony, chatboty i agenci AI dla małych firm':'Websites, chatbots and AI agents for small businesses',
+  'Napisz do nas na WhatsAppie':'Message us on WhatsApp','Pomóc w zamówieniu?':'Need help ordering?','Asystent Versus AI':'Versus AI assistant','● pomoże Ci wypełnić zamówienie':'● will help you fill in your order',
+  'Zacznij rozmowę od nowa':'Restart the conversation','Zacznij od nowa':'Start over','Zamknij czat':'Close chat','Zamknij (Esc)':'Close (Esc)',
+  'Wolisz napisać na WhatsAppie?':'Prefer to message us on WhatsApp?','Wiadomości czatu':'Chat messages','Szybkie odpowiedzi':'Quick replies','Twoja odpowiedź':'Your answer','Napisz odpowiedź…':'Type your answer…','Wyślij odpowiedź':'Send answer'
+  };
+  const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let n;(n=tw.nextNode());){const k=n.nodeValue.trim();if(k&&D[k]!=null)n.nodeValue=n.nodeValue.replace(k,D[k])}
+  $$('[aria-label],[placeholder],[title]').forEach(el=>['aria-label','placeholder','title'].forEach(a=>{const v=el.getAttribute(a);if(v&&D[v])el.setAttribute(a,D[v])}));
+  document.title='Versus AI – websites, chatbots and AI agents';
+  $('meta[name="description"]').setAttribute('content','Versus AI builds websites, chatbots, AI agents and automations for small businesses. Get a free quote.');
+}
+$$('.lang button').forEach(b=>{
+  b.setAttribute('aria-pressed',String(b.dataset.lang===LANG));
+  b.onclick=()=>{if(b.dataset.lang===LANG)return;
+    try{localStorage.setItem('versus-lang',b.dataset.lang);sessionStorage.setItem('versus-scroll',String(scrollY))}catch(e){}
+    location.reload()};
+});
+try{const y=sessionStorage.getItem('versus-scroll');if(y!=null){sessionStorage.removeItem('versus-scroll');addEventListener('load',()=>scrollTo(0,+y))}}catch(e){}
+
 /* ---------- treść sekcji ---------- */
 const ic={
   web:'<rect x="6" y="10" width="44" height="34" rx="5" fill="#12234a" stroke="#3b82f6" stroke-width="2"/><path d="M6 18h44" stroke="#3b82f6" stroke-width="2"/><circle cx="12" cy="14" r="1.6" fill="#22d3ee"/><circle cx="17" cy="14" r="1.6" fill="#22d3ee"/><rect x="12" y="24" width="18" height="4" rx="2" fill="#22d3ee"/><rect x="12" y="32" width="28" height="3" rx="1.5" fill="#3b82f6"/><rect x="12" y="38" width="20" height="3" rx="1.5" fill="#3b82f6"/>',
@@ -580,30 +646,50 @@ const ic={
   build:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>',
   care:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>'
 };
-const svc=[
+const svc=EN?[
+  ['web','Websites','A fast, modern website for your business that looks great on a phone and makes people want to get in touch.',['Design that matches your brand','Copy written with the help of AI','Ready in a few days'],'Strona www'],
+  ['chat','Website chatbots','An assistant that knows your offer and answers customers 24/7, including nights and weekends.',['Answers to frequently asked questions','Collecting enquiries and bookings','Conversations in Polish and English'],'Czatbot'],
+  ['agent','AI agents','Digital helpers that get tasks done on their own: they look up information, write emails and update data.',['Handling your email inbox','Preparing quotes and summaries','Working with your documents'],'Agent AI'],
+  ['auto','Automations','Connecting the tools you already use so that repetitive tasks happen by themselves.',['Form → spreadsheet → notification','Invoices and reminders','Less manual copying'],'Automatyzacja']
+]:[
   ['web','Strony internetowe','Szybka, nowoczesna wizytówka firmy, która dobrze wygląda na telefonie i zachęca do kontaktu.',['Projekt dopasowany do Twojej marki','Teksty napisane razem z AI','Gotowa w kilka dni'],'Strona www'],
   ['chat','Chatboty na stronę','Asystent, który zna Twoją ofertę i odpowiada klientom 24/7, także w nocy i w weekend.',['Odpowiedzi na częste pytania','Zbieranie zapytań i rezerwacji','Rozmowa po polsku'],'Czatbot'],
   ['agent','Agenci AI','Cyfrowi pomocnicy, którzy sami wykonują zadania: szukają informacji, piszą maile, uzupełniają dane.',['Obsługa skrzynki e-mail','Przygotowanie ofert i podsumowań','Praca na Twoich dokumentach'],'Agent AI'],
   ['auto','Automatyzacje','Połączenie narzędzi, których już używasz, tak żeby powtarzalne czynności działy się same.',['Formularz → arkusz → powiadomienie','Faktury i przypomnienia','Mniej ręcznego przepisywania'],'Automatyzacja']
 ];
-$('#svc').innerHTML=svc.map(([k,h,p,l,v],i)=>`<article class="svc rv" style="--d:${i%2*.1}s"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[k]}</svg><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="#zamow" data-svc="${v}">Zamów: ${h.toLowerCase()} →</a></article>`).join('');
+$('#svc').innerHTML=svc.map(([k,h,p,l,v],i)=>`<article class="svc rv" style="--d:${i%2*.1}s"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[k]}</svg><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="more" href="#zamow" data-svc="${v}">${T('Zamów: '+h.toLowerCase(),'Order: '+h.toLowerCase())} →</a></article>`).join('');
 
-const steps=[
+const steps=EN?[
+  ['talk','Consultation','A free 30-minute call. You tell us about your business, and we listen and ask where you lose the most time.'],
+  ['plan','Plan and quote','You get a plain-language plan: what we’ll build, how much it costs and when it will be ready.'],
+  ['build','Build','We create your website, bot or agent and show you our progress. You tell us what to change.'],
+  ['care','Launch and support','We launch it, show you how to use it and stay a phone call away whenever something needs changing.']
+]:[
   ['talk','Rozmowa','Darmowe 30 minut. Opowiadasz o firmie, my słuchamy i pytamy, gdzie tracisz najwięcej czasu.'],
   ['plan','Plan i wycena','Dostajesz prosty opis: co zrobimy, ile to kosztuje i kiedy będzie gotowe.'],
   ['build','Budowa','Tworzymy stronę, bota albo agenta i pokazujemy postępy. Ty mówisz, co poprawić.'],
   ['care','Start i opieka','Uruchamiamy, uczymy Cię z tego korzystać i zostajemy pod telefonem, gdy coś trzeba zmienić.']
 ];
-$('#route').innerHTML=steps.map(([k,h,p],i)=>`<li class="rv" style="--d:${i*.12}s"><div class="node"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg></div><small>KROK ${i+1}</small><h3>${h}</h3><p>${p}</p></li>`).join('');
+$('#route').innerHTML=steps.map(([k,h,p],i)=>`<li class="rv" style="--d:${i*.12}s"><div class="node"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg></div><small>${T('KROK','STEP')} ${i+1}</small><h3>${h}</h3><p>${p}</p></li>`).join('');
 
-const plans=[
+const plans=EN?[
+  ['Start','from 1,000 PLN','A business card website for companies that want to look good online.',['Website with up to 5 sections','Mobile-friendly version','Contact form','Domain setup'],0,'Strona www'],
+  ['Website + chatbot','from 2,000 PLN','The most popular choice: a website plus an assistant that serves customers right away.',['Everything in the Start package','Chatbot trained on your offer','Enquiries sent to your email','One month of revisions included'],1,'Czatbot'],
+  ['AI agent','custom quote','For businesses that want to hand specific, repetitive work over to AI.',['Analysis of your processes','Agent tailored to your tasks','Integration with your tools','Ongoing support and development'],0,'Agent AI']
+]:[
   ['Start','od 1 000 zł','Wizytówka dla firmy, która chce dobrze wyglądać w sieci.',['Strona do 5 sekcji','Wersja na telefon','Formularz kontaktowy','Podłączenie domeny'],0,'Strona www'],
   ['Strona + chatbot','od 2 000 zł','Najczęstszy wybór: strona i asystent, który od razu obsługuje klientów.',['Wszystko z pakietu Start','Chatbot nauczony Twojej oferty','Zbieranie zapytań na maila','Miesiąc poprawek w cenie'],1,'Czatbot'],
   ['Agent AI','wycena indywidualna','Dla firm, które chcą oddać AI konkretną, powtarzalną pracę.',['Analiza Twoich procesów','Agent dopasowany do zadań','Połączenie z Twoimi narzędziami','Stała opieka i rozwój'],0,'Agent AI']
 ];
-$('#plans').innerHTML=plans.map(([h,pr,p,l,hot,v],i)=>`<article class="plan rv${hot?' hot':''}" style="--d:${i*.1}s">${hot?'<span class="badge">Najczęściej wybierany</span>':''}<h3>${h}</h3><div class="pr${/\d/.test(pr)?'':' txt'}">${pr.replace(/^(od )/,'<small>$1</small>')}</div><p style="color:var(--mut)">${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${hot?'p':'s'}" href="#zamow" data-svc="${v}" data-plan="${h}">Zamów ten pakiet</a></article>`).join('');
+$('#plans').innerHTML=plans.map(([h,pr,p,l,hot,v],i)=>`<article class="plan rv${hot?' hot':''}" style="--d:${i*.1}s">${hot?'<span class="badge">'+T('Najczęściej wybierany','Most popular')+'</span>':''}<h3>${h}</h3><div class="pr${/\d/.test(pr)?'':' txt'}">${pr.replace(/^(od |from )/,'<small>$1</small>')}</div><p style="color:var(--mut)">${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${hot?'p':'s'}" href="#zamow" data-svc="${v}" data-plan="${h}">${T('Zamów ten pakiet','Choose this package')}</a></article>`).join('');
 
-const qa=[
+const qa=EN?[
+  ['I’m not a tech person. Is this for me?','Yes, it’s made for you. We take care of all the technical side and explain everything in plain language.'],
+  ['How long does it take to build a website or chatbot?','A simple website usually takes a few days. For a chatbot or agent it depends on how much it needs to do, and we give you an exact timeline in the quote.'],
+  ['Won’t the chatbot talk nonsense?','The bot learns only from information about your business and has clear boundaries. If it doesn’t know something, it passes the question on to you.'],
+  ['What if I want to change something later?','No problem. We make changes as you need them, and the website + chatbot package includes the first month of revisions.'],
+  ['How much does a quote cost?','Nothing. The consultation and quote are free and you’re under no obligation.']
+]:[
   ['Nie znam się na technologii. Czy to dla mnie?','Tak, właśnie dla Ciebie. Całą techniczną część bierzemy na siebie, a wszystko tłumaczymy normalnym językiem.'],
   ['Ile trwa zrobienie strony albo chatbota?','Prosta strona to zwykle kilka dni. Chatbot lub agent zależy od tego, ile ma umieć, a dokładny termin podajemy w wycenie.'],
   ['Czy chatbot nie będzie gadał głupot?','Bot uczy się tylko z informacji o Twojej firmie i ma jasne granice. Jeśli czegoś nie wie, przekazuje sprawę do Ciebie.'],
@@ -613,7 +699,12 @@ const qa=[
 $('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* ---------- demo czatu w nagłówku (salon Lila) ---------- */
-const convo=[
+const convo=EN?[
+  ['u','Hi, do you have any free slots for a haircut tomorrow?'],
+  ['b','Hi! Tomorrow we have 11:30 and 16:00 available. Which time works for you?'],
+  ['u','16:00 would be great 🙂'],
+  ['b','Booked: tomorrow, 16:00, women’s haircut. I’ll send you an SMS reminder the day before.']
+]:[
   ['u','Dzień dobry, macie jutro wolny termin na strzyżenie?'],
   ['b','Dzień dobry! Jutro mamy wolne o 11:30 i 16:00. Która godzina pasuje?'],
   ['u','16:00 będzie super 🙂'],
@@ -628,7 +719,7 @@ else{
   const next=()=>{
     if(i>=convo.length){setTimeout(()=>{box.innerHTML='';i=0;next()},6000);return}
     const [c,t]=convo[i++];
-    if(c==='b'){const w=put('b t','pisze…');setTimeout(()=>{w.remove();put(c,t);setTimeout(next,1400)},900)}
+    if(c==='b'){const w=put('b t',T('pisze…','typing…'));setTimeout(()=>{w.remove();put(c,t);setTimeout(next,1400)},900)}
     else{put(c,t);setTimeout(next,1200)}
   };
   next();
@@ -646,7 +737,7 @@ $$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBounding
 /* ---------- WhatsApp ---------- */
 /* TU WPISZ NUMER: z kierunkowym, same cyfry, bez plusa i spacji, np. '48600123456'. Pusty = przyciski WhatsApp są ukryte. */
 const WA_NUMBER='';
-const WA_TEXT='Dzień dobry, mam pytanie o zamówienie.';
+const WA_TEXT=T('Dzień dobry, mam pytanie o zamówienie.','Hello, I have a question about an order.');
 {
   const n=WA_NUMBER.replace(/\D/g,''),ok=n.length>=9;
   $$('.wa-link').forEach(a=>{if(ok)a.href='https://wa.me/'+n+'?text='+encodeURIComponent(WA_TEXT);else (a.closest('.wa-row')||a).classList.add('wa-off')});
@@ -665,7 +756,7 @@ const getService=()=>(F.querySelector('input[name="usluga"]:checked')||{}).value
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-svc]');if(!a)return;
   setService(a.dataset.svc);
-  if(a.dataset.plan&&!fld.desc.value.trim())fld.desc.value='Interesuje mnie pakiet „'+a.dataset.plan+'”. ';
+  if(a.dataset.plan&&!fld.desc.value.trim())fld.desc.value=T('Interesuje mnie pakiet „'+a.dataset.plan+'”. ','I’m interested in the “'+a.dataset.plan+'” package. ');
 });
 
 const errs={name:'#e-name',email:'#e-email',phone:'#e-phone',desc:'#e-desc',service:'#e-service',consent:'#e-consent'};
@@ -745,6 +836,85 @@ const IND=[
   ['📅','Umawianie spotkań','Link do kalendarza zamiast wymiany maili.',1,'Automatyzacja'],
   ['📣','Posty na LinkedIn','Z Twoich realizacji AI robi posty, które przyciągają klientów.',2,'Agent AI']]}
 ];
+const IND_EN=[
+ {n:'beauty salon',t:'Beauty salon',k:'beauty salon hairdresser hair barber nails manicure makeup lashes spa cosmetics',i:[
+  ['📅','Round-the-clock booking','Clients pick a free slot on the website and the appointment lands straight in your calendar.',5,'Strona www'],
+  ['🔔','Appointment reminders','A text or email the day before. Fewer no-shows.',2,'Automatyzacja'],
+  ['💬','Instagram replies','A chatbot answers “how much is it?” and “are you free?” before you can put down your scissors.',4,'Czatbot'],
+  ['✨','Posts from your photos','Upload a photo of your work and AI writes the caption and hashtags.',2,'Agent AI'],
+  ['⭐','Review requests','After the visit, clients get a friendly message with a link to leave a Google review.',1,'Automatyzacja'],
+  ['🎁','Win back regulars','A reminder once six weeks have passed since the last visit.',1,'Automatyzacja']]},
+ {n:'clinic',t:'Clinic (doctor, physio, therapist)',k:'clinic doctor dentist physio physiotherapist psychologist therapist dietitian vet medical practice',i:[
+  ['📅','Online booking','Patients book an appointment at 11 pm without calling reception.',6,'Strona www'],
+  ['🔔','Reminders and cancellations','Patients confirm or free up their slot with one click.',2,'Automatyzacja'],
+  ['📋','Pre-visit questionnaire','The intake form is filled in at home, so you have it in front of you during the visit.',2,'Automatyzacja'],
+  ['💬','Website assistant','Answers questions about prices, directions and how to prepare for a treatment.',3,'Czatbot'],
+  ['📝','Visit notes','Say a few sentences and AI turns them into tidy notes and recommendations.',4,'Agent AI'],
+  ['⭐','Google reviews','An automatic review request after a successful visit.',1,'Automatyzacja']]},
+ {n:'restaurant',t:'Restaurant and café',k:'restaurant cafe coffee bistro pizzeria bar food truck catering bakery patisserie gastronomy',i:[
+  ['🪑','Table bookings','Guests book on your website and Google, with no phone calls during the rush.',4,'Strona www'],
+  ['💬','Messenger chatbot','Opening hours, menu, allergens and delivery, all without your help.',3,'Czatbot'],
+  ['🍽️','Daily specials on social media','A photo of a dish becomes a ready-to-post update for Facebook and Instagram.',2,'Agent AI'],
+  ['📦','Takeaway orders','Simple ordering from your website, sent straight to the kitchen tablet.',3,'Strona www'],
+  ['📊','What’s selling','A short weekly report: hits, misses and what to order from suppliers.',2,'Automatyzacja'],
+  ['⭐','Replies to reviews','AI suggests polite replies to reviews and you just approve them.',1,'Agent AI']]},
+ {n:'online shop',t:'Online shop',k:'online shop store ecommerce e-commerce shopify woocommerce amazon etsy webshop boutique',i:[
+  ['📦','“Where’s my parcel?”','The assistant checks the order status itself and answers customers at any hour.',5,'Czatbot'],
+  ['✍️','Product descriptions','From a photo and a few words, AI writes the description, title and keywords, in other languages too.',4,'Agent AI'],
+  ['↩️','Returns and complaints','Customers fill in a simple form and you get a ready case to handle in one click.',2,'Automatyzacja'],
+  ['🛒','Abandoned carts','A friendly reminder that wins back some sales without any work from you.',1,'Automatyzacja'],
+  ['📊','Monday report','One message: what sold, what’s running low and what to reorder.',2,'Automatyzacja'],
+  ['📣','Newsletter and posts','AI prepares a campaign about new arrivals and offers, and you just approve it.',3,'Agent AI']]},
+ {n:'car repair',t:'Car repair shop',k:'car repair garage mechanic auto tyres tires service bodywork paint shop inspection',i:[
+  ['📅','Service and tyre bookings','Customers choose their own slot, and tyre season stops being a nightmare.',4,'Strona www'],
+  ['🔧','“Is my car ready?”','Customers get a text when the car is ready to collect. No more phone calls.',3,'Automatyzacja'],
+  ['🧾','Quick estimate','Customers describe the problem and send a photo, and you get a tidy request.',2,'Czatbot'],
+  ['🔔','Service reminders','After a year, the car “comes back” to you for its next service.',1,'Automatyzacja'],
+  ['📦','Parts orders','The parts list from the estimate goes to the wholesaler in one click.',2,'Agent AI'],
+  ['⭐','Google reviews','A review request when the car is collected.',1,'Automatyzacja']]},
+ {n:'office',t:'Accounting and office services',k:'office accounting accountant bookkeeping law lawyer solicitor tax adviser insurance real estate agency',i:[
+  ['📥','Collecting documents','Clients upload invoices to one place and reminders go out automatically.',5,'Automatyzacja'],
+  ['🧾','Reading invoices','AI extracts amounts, tax IDs and dates from invoices instead of you retyping them.',6,'Agent AI'],
+  ['💬','Answers to simple questions','A chatbot explains deadlines, documents and pricing, while you focus on the real work.',3,'Czatbot'],
+  ['✉️','Email drafts','AI drafts a reply to a client’s email, and you edit and send it.',3,'Agent AI'],
+  ['📅','Scheduling meetings','A calendar link instead of five emails saying “how about Tuesday?”.',1,'Automatyzacja'],
+  ['📊','Monthly summary','An automatic report for the client: income, costs and deadlines.',2,'Automatyzacja']]},
+ {n:'renovation',t:'Renovation and construction',k:'renovation construction builder building plumber electrician carpenter roofer installer garden gardener cleaning',i:[
+  ['📸','Enquiries with photos','Clients describe the job and add photos, so you have everything in one place.',3,'Strona www'],
+  ['🧮','Rough estimate','AI calculates an approximate cost from the floor area and scope of work.',4,'Agent AI'],
+  ['💬','After-hours replies','A chatbot collects jobs while you’re on site.',3,'Czatbot'],
+  ['📅','Crew schedule','Who, where and when. The crew gets the plan on their phones.',2,'Automatyzacja'],
+  ['🖼️','Project portfolio','Before-and-after photos go straight onto your website and social media.',2,'Agent AI'],
+  ['⭐','Reviews after completion','An automatic review request once the job is signed off.',1,'Automatyzacja']]},
+ {n:'fitness',t:'Fitness and sport',k:'fitness gym trainer personal yoga pilates crossfit martial arts pool sport dance studio',i:[
+  ['📅','Class sign-ups','An online timetable with spot limits and a waiting list.',4,'Strona www'],
+  ['💳','Passes and payments','A reminder when a pass is running out, plus one-click payment.',2,'Automatyzacja'],
+  ['💬','Assistant for newcomers','Answers questions about prices, first classes and what to bring.',3,'Czatbot'],
+  ['🥗','Plans for clients','AI drafts training and diet plans, and you just fine-tune them.',4,'Agent AI'],
+  ['🔔','Win back lapsed members','A friendly message to people who haven’t come in for a month.',1,'Automatyzacja'],
+  ['📣','Posts and stories','Post ideas and ready captions for the whole week.',2,'Agent AI']]},
+ {n:'rentals',t:'Rentals and accommodation',k:'rentals rental accommodation apartment apartments hotel guesthouse b&b cottages airbnb booking rooms hire',i:[
+  ['🏠','Commission-free bookings','Your own website with a calendar, so you don’t hand part of your earnings to booking portals.',4,'Strona www'],
+  ['💬','Answers for guests','Parking, pets, check-in. A chatbot answers in several languages.',4,'Czatbot'],
+  ['🔑','Arrival instructions','The day before arrival, guests get the door code, a map and the house rules.',2,'Automatyzacja'],
+  ['🧹','Cleaning schedule','The cleaning crew gets the list of check-outs automatically.',1,'Automatyzacja'],
+  ['✍️','Listing descriptions','AI writes appealing descriptions in Polish, English and German.',2,'Agent AI'],
+  ['⭐','Reviews after the stay','A thank-you and review request sent at just the right moment.',1,'Automatyzacja']]},
+ {n:'freelancer',t:'Freelancer and sole trader',k:'freelancer self-employed sole trader designer photographer developer copywriter translator tutor training coach consultant',i:[
+  ['🌐','A website that sells','A simple site with your portfolio and an enquiry form.',2,'Strona www'],
+  ['💬','First conversations with clients','A chatbot asks about budget, timeline and scope before you spend your time.',3,'Czatbot'],
+  ['📝','Proposals in 5 minutes','AI puts together a proposal from your notes and price list.',3,'Agent AI'],
+  ['🧾','Invoices and reminders','An invoice when the project is done and a polite payment reminder.',2,'Automatyzacja'],
+  ['📅','Scheduling meetings','A calendar link instead of back-and-forth emails.',1,'Automatyzacja'],
+  ['📣','LinkedIn posts','AI turns your projects into posts that attract clients.',2,'Agent AI']]}
+];
+const IND_ANY_EN={n:'',t:'',k:'',i:[
+  ['💬','Website assistant','Answers customers’ most common questions at any time of day.',3,'Czatbot'],
+  ['📅','Appointment booking','Customers choose a slot themselves and you get it in your calendar.',3,'Strona www'],
+  ['✉️','Email reply drafts','AI prepares a reply, and you just tweak it and send.',3,'Agent AI'],
+  ['📊','Weekly report','Your key business numbers in one message every Monday.',2,'Automatyzacja'],
+  ['📣','Social media posts','Ready captions and post ideas for the whole week.',2,'Agent AI'],
+  ['⭐','Google reviews','An automatic review request after each job.',1,'Automatyzacja']]};
 const IND_ANY={n:'',t:'',k:'',i:[
   ['💬','Asystent na stronie','Odpowiada klientom na najczęstsze pytania o każdej porze.',3,'Czatbot'],
   ['📅','Umawianie terminów','Klient sam wybiera termin, a Ty dostajesz go w kalendarzu.',3,'Strona www'],
@@ -752,6 +922,7 @@ const IND_ANY={n:'',t:'',k:'',i:[
   ['📊','Raport tygodniowy','Najważniejsze liczby z firmy w jednej wiadomości w poniedziałek.',2,'Automatyzacja'],
   ['📣','Posty do social mediów','Gotowe opisy i pomysły na posty na cały tydzień.',2,'Agent AI'],
   ['⭐','Opinie w Google','Automatyczna prośba o opinię po wykonanej usłudze.',1,'Automatyzacja']]};
+if(EN){IND.splice(0,IND.length,...IND_EN);IND_ANY.i=IND_ANY_EN.i}
 {
   const q=$('#ind-q'),tags=$('#ind-tags'),box=$('#ideas'),go=$('#ind-go');
   const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04121f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -764,12 +935,12 @@ const IND_ANY={n:'',t:'',k:'',i:[
   function show(ind,name){
     if(cur===ind&&label===name)return;cur=ind;label=name;
     tags.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===ind.n)));
-    $('#ind-name').textContent=ind===IND_ANY?(name?'„'+name+'”':'Pomysły dla każdej firmy'):ind.t;
-    $('#ind-sub').textContent=ind===IND_ANY&&name?'Tej branży jeszcze nie mamy na liście, ale te pomysły pasują prawie wszędzie. Kliknij, żeby zaznaczyć.':'Kliknij kafelek, żeby go zaznaczyć.';
+    $('#ind-name').textContent=ind===IND_ANY?(name?T('„'+name+'”','“'+name+'”'):T('Pomysły dla każdej firmy','Ideas for any business')):ind.t;
+    $('#ind-sub').textContent=ind===IND_ANY&&name?T('Tej branży jeszcze nie mamy na liście, ale te pomysły pasują prawie wszędzie. Kliknij, żeby zaznaczyć.','We don’t have this industry on our list yet, but these ideas work almost anywhere. Click to select.'):T('Kliknij kafelek, żeby go zaznaczyć.','Click a tile to select it.');
     box.innerHTML='';
     ind.i.forEach(([e,t,d,h,s],n)=>{const b=document.createElement('button');b.type='button';b.className='idea';b.setAttribute('aria-pressed','false');
       b.dataset.t=t;b.dataset.h=h;b.dataset.s=s;b.style.animationDelay=(still?0:n*.05)+'s';
-      b.innerHTML=`<span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><span class="box" aria-hidden="true">${CHECK}</span><span class="d">${esc(d)}</span><span class="h">⏱ ok. ${h} h tygodniowo</span>`;
+      b.innerHTML=`<span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><span class="box" aria-hidden="true">${CHECK}</span><span class="d">${esc(d)}</span><span class="h">⏱ ${T('ok. '+h+' h tygodniowo','approx. '+h+' h a week')}</span>`;
       b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));sum()};box.appendChild(b)});
     sum();
   }
@@ -777,8 +948,8 @@ const IND_ANY={n:'',t:'',k:'',i:[
   function sum(){
     const all=[...box.querySelectorAll('.idea')],p=picked(),list=p.length?p:all;
     $('#ind-h').textContent='~'+list.reduce((a,b)=>a+ +b.dataset.h,0)+' h';
-    $('#ind-hl').textContent=p.length?'tygodniowo z zaznaczonych':'tygodniowo możesz odzyskać';
-    $('#ind-cnt').innerHTML=p.length?`Zaznaczone pomysły: <strong>${p.length}</strong>. Przygotujemy propozycję i wycenę.`:'Zaznacz pomysły, a przygotujemy dla Ciebie konkretną propozycję.';
+    $('#ind-hl').textContent=p.length?T('tygodniowo z zaznaczonych','a week from your selection'):T('tygodniowo możesz odzyskać','a week you could win back');
+    $('#ind-cnt').innerHTML=p.length?T(`Zaznaczone pomysły: <strong>${p.length}</strong>. Przygotujemy propozycję i wycenę.`,`Ideas selected: <strong>${p.length}</strong>. We’ll prepare a proposal and a quote.`):T('Zaznacz pomysły, a przygotujemy dla Ciebie konkretną propozycję.','Select the ideas you like and we’ll prepare a tailored proposal.');
     go.setAttribute('aria-disabled',String(!p.length));
   }
   let tm;
@@ -787,15 +958,15 @@ const IND_ANY={n:'',t:'',k:'',i:[
   q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.dispatchEvent(new Event('input'))}});
   go.onclick=()=>{
     const p=picked();
-    if(!p.length){$('#ind-cnt').innerHTML='<strong>Najpierw zaznacz co najmniej jeden pomysł</strong>, klikając kafelek powyżej.';box.querySelector('.idea')?.focus();return}
+    if(!p.length){$('#ind-cnt').innerHTML=T('<strong>Najpierw zaznacz co najmniej jeden pomysł</strong>, klikając kafelek powyżej.','<strong>First select at least one idea</strong> by clicking a tile above.');box.querySelector('.idea')?.focus();return}
     const cnt={};p.forEach(b=>cnt[b.dataset.s]=(cnt[b.dataset.s]||0)+1);
     const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
     const r=setService(best);showErr('service','');if(r)flash(r.nextElementSibling);
-    const br=cur===IND_ANY?(label||'inna'):cur.t;
-    const txt='Branża: '+br+'.\nInteresuje mnie:\n'+p.map(b=>'- '+b.dataset.t+' (ok. '+b.dataset.h+' h tygodniowo)').join('\n');
-    const old=fld.desc.value.trim().replace(/^Branża:[\s\S]*?(\n\n|$)/,'').trim();
+    const br=cur===IND_ANY?(label||T('inna','other')):cur.t;
+    const txt=T('Branża: ','Industry: ')+br+'.\n'+T('Interesuje mnie:','I’m interested in:')+'\n'+p.map(b=>'- '+b.dataset.t+' ('+T('ok. '+b.dataset.h+' h tygodniowo','approx. '+b.dataset.h+' h a week')+')').join('\n');
+    const old=fld.desc.value.trim().replace(/^(Branża|Industry):[\s\S]*?(\n\n|$)/,'').trim();
     fld.desc.value=txt+(old?'\n\n'+old:'');showErr('desc','');
-    const bf=$('#botfilled');bf.querySelector('span').textContent='Wpisaliśmy wybrane pomysły do formularza. Uzupełnij imię i e-mail, zaznacz zgodę i kliknij „Wyślij zamówienie”.';bf.classList.add('show');
+    const bf=$('#botfilled');bf.querySelector('span').textContent=T('Wpisaliśmy wybrane pomysły do formularza. Uzupełnij imię i e-mail, zaznacz zgodę i kliknij „Wyślij zamówienie”.','We’ve added your selected ideas to the form. Fill in your name and email, tick the consent box and click “Send order”.');bf.classList.add('show');
     F.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
     setTimeout(()=>{fld.name.focus({preventScroll:true})},still?0:700);
   };
@@ -804,12 +975,12 @@ const IND_ANY={n:'',t:'',k:'',i:[
 function validate(){
   const bad=[];
   const chk=(k,cond,msg)=>{showErr(k,cond?'':msg);if(!cond)bad.push(k)};
-  chk('name',fld.name.value.trim().length>=2,'Wpisz imię i nazwisko.');
-  chk('email',EMAIL.test(fld.email.value.trim()),'Wpisz poprawny adres e-mail, np. jan@firma.pl.');
-  chk('phone',phoneOk(fld.phone.value.trim()),'Numer wygląda na niepełny (min. 9 cyfr).');
-  chk('service',!!getService(),'Wybierz, czego potrzebujesz.');
-  chk('desc',fld.desc.value.trim().length>=5,'Napisz kilka słów o tym, czego potrzebujesz.');
-  chk('consent',fld.consent.checked,'Zaznacz zgodę, żebyśmy mogli się z Tobą skontaktować.');
+  chk('name',fld.name.value.trim().length>=2,T('Wpisz imię i nazwisko.','Please enter your full name.'));
+  chk('email',EMAIL.test(fld.email.value.trim()),T('Wpisz poprawny adres e-mail, np. jan@firma.pl.','Please enter a valid email address, e.g. john@company.com.'));
+  chk('phone',phoneOk(fld.phone.value.trim()),T('Numer wygląda na niepełny (min. 9 cyfr).','This number looks incomplete (at least 9 digits).'));
+  chk('service',!!getService(),T('Wybierz, czego potrzebujesz.','Please choose what you need.'));
+  chk('desc',fld.desc.value.trim().length>=5,T('Napisz kilka słów o tym, czego potrzebujesz.','Please write a few words about what you need.'));
+  chk('consent',fld.consent.checked,T('Zaznacz zgodę, żebyśmy mogli się z Tobą skontaktować.','Please tick the consent box so we can contact you.'));
   return bad;
 }
 /* czyść błąd, gdy ktoś poprawi pole */
@@ -828,17 +999,17 @@ F.addEventListener('submit',async e=>{
   if(bad.length){const k=bad[0];(k==='service'?F.querySelector('input[name="usluga"]'):fld[k]).focus();return}
   const data={
     'Imię i nazwisko':fld.name.value.trim(),'E-mail':fld.email.value.trim(),'Telefon':fld.phone.value.trim()||'-','Firma':fld.company.value.trim()||'-',
-    'Usługa':getService(),'Budżet':fld.budget.value||'-','Termin':fld.when.value||'-','Opis potrzeb':fld.desc.value.trim(),'Zgoda na kontakt':'tak'
+    'Usługa':getService(),'Budżet':fld.budget.value||'-','Termin':fld.when.value||'-','Opis potrzeb':fld.desc.value.trim(),'Zgoda na kontakt':'tak','Język strony':EN?'angielski (EN)':'polski'
   };
   const th=$('#thanks');
   const first=esc(data['Imię i nazwisko'].split(' ')[0]);
-  const okMsg=`<h3>Dziękujemy, ${first}!</h3><p>Zamówienie dotarło. Odezwiemy się w ciągu 24 godzin na adres <strong>${esc(data['E-mail'])}</strong>.</p>`;
+  const okMsg=T(`<h3>Dziękujemy, ${first}!</h3><p>Zamówienie dotarło. Odezwiemy się w ciągu 24 godzin na adres <strong>${esc(data['E-mail'])}</strong>.</p>`,`<h3>Thank you, ${first}!</h3><p>We’ve received your order. We’ll get back to you within 24 hours at <strong>${esc(data['E-mail'])}</strong>.</p>`);
   const honey=F.querySelector('[name="_honey"]').value;
   let sent=false;
   if(honey){sent=true}/* bot wypełnił pułapkę: udajemy sukces, nic nie wysyłamy */
   else{
     const btn=F.querySelector('button[type="submit"]'),btnHTML=btn.innerHTML;
-    btn.disabled=true;btn.textContent='Wysyłam…';
+    btn.disabled=true;btn.textContent=T('Wysyłam…','Sending…');
     try{
       const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
         _subject:'Nowe zamówienie ze strony: '+data['Usługa']+' – '+data['Imię i nazwisko'],
@@ -854,7 +1025,7 @@ F.addEventListener('submit',async e=>{
     const body=Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
     const href='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('Zamówienie: '+data['Usługa']+' – '+data['Imię i nazwisko'])+'&body='+encodeURIComponent(body);
     location.href=href;
-    th.innerHTML=`<h3>Dziękujemy, ${first}!</h3><p>Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć w nim „Wyślij”. Odezwiemy się w ciągu 24 godzin.</p><p>Poczta się nie otworzyła? Napisz bezpośrednio na <a href="${href}">${MAIL_TO}</a>.</p>`;
+    th.innerHTML=T(`<h3>Dziękujemy, ${first}!</h3><p>Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć w nim „Wyślij”. Odezwiemy się w ciągu 24 godzin.</p><p>Poczta się nie otworzyła? Napisz bezpośrednio na <a href="${href}">${MAIL_TO}</a>.</p>`,`<h3>Thank you, ${first}!</h3><p>We’ve opened your email app with a ready-made message. Just click “Send” there. We’ll get back to you within 24 hours.</p><p>Email app didn’t open? Write to us directly at <a href="${href}">${MAIL_TO}</a>.</p>`);
   }
   th.classList.add('show');th.focus();
 });
@@ -865,39 +1036,44 @@ const cb=$('#cb'),fab=$('#cb-fab'),log=$('#cb-log'),quick=$('#cb-quick'),inp=$('
 const SERVICES=['Strona www','Czatbot','Agent AI','Automatyzacja','Inne'];
 const BUDGETS=[...fld.budget.options].slice(1).map(o=>o.value);
 const WHENS=[...fld.when.options].slice(1).map(o=>o.value);
+/* napisy widoczne dla klienta (po angielsku w wersji EN); wartości zostają po polsku */
+const SVC_L=SERVICES.map(v=>F.querySelector(`input[name="usluga"][value="${v}"]+span`).textContent);
+const BUDGET_L=[...fld.budget.options].slice(1).map(o=>o.textContent);
+const WHEN_L=[...fld.when.options].slice(1).map(o=>o.textContent);
+const lab=(k,v)=>{const m={service:[SERVICES,SVC_L],budget:[BUDGETS,BUDGET_L],when:[WHENS,WHEN_L]}[k];return m&&m[0].includes(v)?m[1][m[0].indexOf(v)]:v};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
-const pick=(list,txt)=>{const t=norm(txt);return list.find(o=>norm(o)===t)||list.find(o=>t.length>2&&norm(o).includes(t))};
+const pick=(list,txt,labels=list)=>{const t=norm(txt);let i=labels.findIndex(o=>norm(o)===t);if(i<0)i=labels.findIndex(o=>t.length>2&&norm(o).includes(t));return i<0?undefined:list[i]};
 const matchService=t=>{t=norm(t);
-  if(/stron|www|witryn|sklep|landing|wizytowk/.test(t))return 'Strona www';
-  if(/czat|chat|bot|asystent/.test(t))return 'Czatbot';
+  if(/stron|www|witryn|sklep|landing|wizytowk|website|site|web|shop|store|page/.test(t))return 'Strona www';
+  if(/czat|chat|bot|asystent|assistant/.test(t))return 'Czatbot';
   if(/agent/.test(t))return 'Agent AI';
-  if(/automat|integrac|zapier|make|n8n/.test(t))return 'Automatyzacja';
-  if(/inne|cos innego|nie wiem/.test(t))return 'Inne';
+  if(/automat|integrac|integrat|zapier|make|n8n/.test(t))return 'Automatyzacja';
+  if(/inne|cos innego|nie wiem|other|something else|not sure|don.?t know/.test(t))return 'Inne';
 };
-const matchBudget=t=>{const p=pick(BUDGETS,t);if(p)return p;t=norm(t);
-  if(/nie wiem|zobacz|brak|\?/.test(t))return 'Jeszcze nie wiem';
+const matchBudget=t=>{const p=pick(BUDGETS,t,BUDGET_L);if(p)return p;t=norm(t);
+  if(/nie wiem|zobacz|brak|not sure|don.?t know|no idea|unsure|\?/.test(t))return 'Jeszcze nie wiem';
   const n=parseInt(t.replace(/\s/g,'').replace(/(\d+)k/,'$1000').match(/\d+/)?.[0]||'',10);
   if(!n)return;const v=n<100?n*1000:n;
   return v<=2000?BUDGETS[0]:v<=5000?BUDGETS[1]:v<=10000?BUDGETS[2]:BUDGETS[3];
 };
-const matchWhen=t=>{const p=pick(WHENS,t);if(p)return p;t=norm(t);
-  if(/szybk|pilne|asap|teraz|wczoraj|tydzien|tygodni/.test(t))return WHENS[0];
-  if(/miesiac|30 dni|4 tyg/.test(t)&&!/2|3|kilka/.test(t))return WHENS[1];
-  if(/2|3|kilka|kwartal/.test(t))return WHENS[2];
-  if(/pospiech|spokojnie|elastyczn|obojetn|kiedykolwiek/.test(t))return WHENS[3];
+const matchWhen=t=>{const p=pick(WHENS,t,WHEN_L);if(p)return p;t=norm(t);
+  if(/szybk|pilne|asap|teraz|wczoraj|tydzien|tygodni|soon|urgent|now|quick|week/.test(t))return WHENS[0];
+  if(/miesiac|30 dni|4 tyg|month/.test(t)&&!/2|3|kilka|few|couple/.test(t))return WHENS[1];
+  if(/2|3|kilka|kwartal|few|couple|quarter/.test(t))return WHENS[2];
+  if(/pospiech|spokojnie|elastyczn|obojetn|kiedykolwiek|rush|flexib|whenever|no hurry|later/.test(t))return WHENS[3];
 };
 
 const A={}; // odpowiedzi
 const Q={
-  service:{label:'Usługa',ask:()=>'Z czym możemy Ci pomóc? Wybierz jedną z opcji albo napisz własnymi słowami.',quick:SERVICES,
+  service:{label:T('Usługa','Service'),ask:()=>T('Z czym możemy Ci pomóc? Wybierz jedną z opcji albo napisz własnymi słowami.','What can we help you with? Pick one of the options or describe it in your own words.'),quick:SVC_L,
     parse:t=>matchService(t)||'Inne',fill:v=>{const r=setService(v);showErr('service','');if(r)flash(r.nextElementSibling)}},
-  desc:{label:'Opis potrzeb',ask:()=>({ 'Strona www':'Super! Opowiedz w 1–2 zdaniach o swojej firmie i jakiej strony potrzebujesz.','Czatbot':'Świetny wybór! Na jakie pytania klientów chatbot ma odpowiadać? Napisz krótko, czym się zajmujesz.','Agent AI':'Ciekawe! Jaką powtarzalną pracę chcesz oddać agentowi AI? Opisz ją krótko.','Automatyzacja':'Konkretnie! Które czynności chcesz zautomatyzować i jakich narzędzi używasz?'}[A.service]||'Jasne! Opisz krótko, czego potrzebujesz.'),
-    hint:'Wystarczy jedno, dwa zdania.',parse:t=>t.length>=5?t:null,err:'Napisz proszę trochę więcej, chociaż kilka słów 🙂',fill:v=>{fld.desc.value=v;showErr('desc','');flash(fld.desc)}},
-  budget:{label:'Budżet',ask:()=>'Dzięki! Jaki budżet mniej więcej zakładasz? To tylko orientacyjnie.',quick:BUDGETS,parse:matchBudget,err:'Nie złapałem kwoty. Wybierz proszę jedną z opcji poniżej.',fill:v=>{fld.budget.value=v;flash(fld.budget)}},
-  when:{label:'Termin',ask:()=>'A na kiedy to potrzebne?',quick:WHENS,parse:matchWhen,err:'Wybierz proszę jedną z opcji poniżej.',fill:v=>{fld.when.value=v;flash(fld.when)}},
-  name:{label:'Imię i nazwisko',ask:()=>'Prawie gotowe. Jak się nazywasz? (imię i nazwisko)',hint:'np. Anna Kowalska',parse:t=>t.length>=2&&!/\d|@/.test(t)?t.replace(/\s+/g,' '):null,err:'To nie wygląda na imię. Spróbuj jeszcze raz.',fill:v=>{fld.name.value=v;showErr('name','');flash(fld.name)},type:'text',ac:'name'},
-  email:{label:'E-mail',ask:()=>`Miło mi, ${A.name.split(' ')[0]}! Na jaki adres e-mail wysłać wycenę?`,hint:'np. anna@firma.pl',parse:t=>EMAIL.test(t)?t:null,err:'Ten adres e-mail wygląda na niepoprawny. Sprawdź, czy jest w nim @ i kropka, np. anna@firma.pl.',fill:v=>{fld.email.value=v;showErr('email','');flash(fld.email)},type:'email',ac:'email'},
-  phone:{label:'Telefon',ask:()=>'Ostatnie pytanie: podasz numer telefonu? To nieobowiązkowe, możesz pominąć.',quick:['Pomiń'],hint:'np. 600 123 456',parse:t=>/^pomi|^nie|^brak|^-$/i.test(t)?'':phoneOk(t)?t:null,err:'Ten numer wygląda na niepełny. Wpisz co najmniej 9 cyfr albo kliknij „Pomiń”.',fill:v=>{fld.phone.value=v;showErr('phone','');flash(fld.phone)},type:'tel',ac:'tel'}
+  desc:{label:T('Opis potrzeb','What you need'),ask:()=>(EN?{ 'Strona www':'Great! Tell us in 1–2 sentences about your business and what kind of website you need.','Czatbot':'Great choice! What customer questions should the chatbot answer? Briefly tell us what you do.','Agent AI':'Interesting! What repetitive work would you like to hand over to an AI agent? Describe it briefly.','Automatyzacja':'Nice and practical! Which tasks would you like to automate, and what tools do you use?'}:{ 'Strona www':'Super! Opowiedz w 1–2 zdaniach o swojej firmie i jakiej strony potrzebujesz.','Czatbot':'Świetny wybór! Na jakie pytania klientów chatbot ma odpowiadać? Napisz krótko, czym się zajmujesz.','Agent AI':'Ciekawe! Jaką powtarzalną pracę chcesz oddać agentowi AI? Opisz ją krótko.','Automatyzacja':'Konkretnie! Które czynności chcesz zautomatyzować i jakich narzędzi używasz?'})[A.service]||T('Jasne! Opisz krótko, czego potrzebujesz.','Sure! Briefly describe what you need.'),
+    hint:T('Wystarczy jedno, dwa zdania.','One or two sentences is enough.'),parse:t=>t.length>=5?t:null,err:T('Napisz proszę trochę więcej, chociaż kilka słów 🙂','Could you write a little more, even just a few words? 🙂'),fill:v=>{fld.desc.value=v;showErr('desc','');flash(fld.desc)}},
+  budget:{label:T('Budżet','Budget'),ask:()=>T('Dzięki! Jaki budżet mniej więcej zakładasz? To tylko orientacyjnie.','Thanks! Roughly what budget do you have in mind? It’s just a ballpark.'),quick:BUDGET_L,parse:matchBudget,err:T('Nie złapałem kwoty. Wybierz proszę jedną z opcji poniżej.','I didn’t catch the amount. Please choose one of the options below.'),fill:v=>{fld.budget.value=v;flash(fld.budget)}},
+  when:{label:T('Termin','Timeline'),ask:()=>T('A na kiedy to potrzebne?','And when do you need it by?'),quick:WHEN_L,parse:matchWhen,err:T('Wybierz proszę jedną z opcji poniżej.','Please choose one of the options below.'),fill:v=>{fld.when.value=v;flash(fld.when)}},
+  name:{label:T('Imię i nazwisko','Full name'),ask:()=>T('Prawie gotowe. Jak się nazywasz? (imię i nazwisko)','Almost done. What’s your name? (first and last name)'),hint:T('np. Anna Kowalska','e.g. Anna Smith'),parse:t=>t.length>=2&&!/\d|@/.test(t)?t.replace(/\s+/g,' '):null,err:T('To nie wygląda na imię. Spróbuj jeszcze raz.','That doesn’t look like a name. Please try again.'),fill:v=>{fld.name.value=v;showErr('name','');flash(fld.name)},type:'text',ac:'name'},
+  email:{label:'E-mail',ask:()=>T(`Miło mi, ${A.name.split(' ')[0]}! Na jaki adres e-mail wysłać wycenę?`,`Nice to meet you, ${A.name.split(' ')[0]}! Which email address should we send the quote to?`),hint:T('np. anna@firma.pl','e.g. anna@company.com'),parse:t=>EMAIL.test(t)?t:null,err:T('Ten adres e-mail wygląda na niepoprawny. Sprawdź, czy jest w nim @ i kropka, np. anna@firma.pl.','That email address doesn’t look right. Check that it has an @ and a dot, e.g. anna@company.com.'),fill:v=>{fld.email.value=v;showErr('email','');flash(fld.email)},type:'email',ac:'email'},
+  phone:{label:T('Telefon','Phone'),ask:()=>T('Ostatnie pytanie: podasz numer telefonu? To nieobowiązkowe, możesz pominąć.','Last question: would you like to give us your phone number? It’s optional, you can skip it.'),quick:[T('Pomiń','Skip')],hint:T('np. 600 123 456','e.g. +48 600 123 456'),parse:t=>/^pomi|^nie|^brak|^skip|^no|^none|^-$/i.test(t)?'':phoneOk(t)?t:null,err:T('Ten numer wygląda na niepełny. Wpisz co najmniej 9 cyfr albo kliknij „Pomiń”.','That number looks incomplete. Enter at least 9 digits or click “Skip”.'),fill:v=>{fld.phone.value=v;showErr('phone','');flash(fld.phone)},type:'tel',ac:'tel'}
 };
 const ORDER=Object.keys(Q);
 let step=null,editing=false,busy=false,started=false;
@@ -921,7 +1097,7 @@ async function ask(k){
   await bot(esc(q.ask()));
   setQuick(q.quick||[]);hint.textContent=q.hint||'';
   inp.type=q.type||'text';inp.autocomplete=q.ac||'off';
-  setInput(true,q.quick&&!q.hint?'Wybierz powyżej albo napisz…':'Napisz odpowiedź…');
+  setInput(true,q.quick&&!q.hint?T('Wybierz powyżej albo napisz…','Choose above or type…'):T('Napisz odpowiedź…','Type your answer…'));
   if(!matchMedia('(pointer:coarse)').matches||!q.quick)inp.focus();
 }
 async function answer(raw){
@@ -932,38 +1108,38 @@ async function answer(raw){
   const q=Q[step],v=q.parse(t);
   if(v==null){setQuick([]);await bot(esc(q.err));setQuick(q.quick||[]);setInput(true);inp.focus();return}
   A[step]=v;q.fill(v);progress();
-  if(editing){editing=false;return summary('Poprawione! Sprawdź jeszcze raz:')}
+  if(editing){editing=false;return summary(T('Poprawione! Sprawdź jeszcze raz:','Updated! Please check once more:'))}
   const nxt=ORDER[ORDER.indexOf(step)+1];
-  nxt?ask(nxt):summary('Dziękuję! Oto podsumowanie Twojego zamówienia:');
+  nxt?ask(nxt):summary(T('Dziękuję! Oto podsumowanie Twojego zamówienia:','Thank you! Here’s a summary of your order:'));
 }
 async function summary(intro){
-  step='summary';setQuick([]);hint.textContent='';setInput(false,'Wybierz przycisk powyżej');
+  step='summary';setQuick([]);hint.textContent='';setInput(false,T('Wybierz przycisk powyżej','Choose a button above'));
   await bot(esc(intro));
-  const d=bubble('b sum','<dl>'+ORDER.map(k=>`<div><dt>${Q[k].label}</dt><dd>${esc(A[k]||'—')}</dd><button type="button" data-fix="${k}" aria-label="Popraw: ${Q[k].label}">Popraw</button></div>`).join('')+'</dl>');
+  const d=bubble('b sum','<dl>'+ORDER.map(k=>`<div><dt>${Q[k].label}</dt><dd>${esc(A[k]?lab(k,A[k]):'—')}</dd><button type="button" data-fix="${k}" aria-label="${T('Popraw','Edit')}: ${Q[k].label}">${T('Popraw','Edit')}</button></div>`).join('')+'</dl>');
   d.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>fix(b.dataset.fix));
-  await bot('Wszystko się zgadza? Jeśli coś jest nie tak, kliknij „Popraw” przy danej odpowiedzi.',still?0:400);
-  setQuick([{t:'Wszystko się zgadza ✓',main:1,fn:finish},{t:'Zacznij od nowa',fn:restart}]);
+  await bot(T('Wszystko się zgadza? Jeśli coś jest nie tak, kliknij „Popraw” przy danej odpowiedzi.','Is everything correct? If something’s wrong, click “Edit” next to that answer.'),still?0:400);
+  setQuick([{t:T('Wszystko się zgadza ✓','All correct ✓'),main:1,fn:finish},{t:T('Zacznij od nowa','Start over'),fn:restart}]);
   quick.querySelector('button').focus();
 }
-function fix(k){if(busy)return;user('Chcę poprawić: '+Q[k].label.toLowerCase());editing=true;ask(k)}
+function fix(k){if(busy)return;user(T('Chcę poprawić: ','I’d like to change: ')+Q[k].label.toLowerCase());editing=true;ask(k)}
 async function finish(){
-  if(busy)return;user('Wszystko się zgadza');setQuick([]);
-  await bot('Super! Wpisałem wszystko do formularza zamówienia. Zostało Ci tylko <strong>zaznaczyć zgodę na kontakt</strong> i kliknąć <strong>„Wyślij zamówienie”</strong>. Już Cię tam przenoszę…');
-  $('.cb-fab-t').textContent='Wróć do asystenta';
+  if(busy)return;user(T('Wszystko się zgadza','All correct'));setQuick([]);
+  await bot(T('Super! Wpisałem wszystko do formularza zamówienia. Zostało Ci tylko <strong>zaznaczyć zgodę na kontakt</strong> i kliknąć <strong>„Wyślij zamówienie”</strong>. Już Cię tam przenoszę…','Great! I’ve filled in the order form for you. All that’s left is to <strong>tick the consent box</strong> and click <strong>“Send order”</strong>. Taking you there now…'));
+  $('.cb-fab-t').textContent=T('Wróć do asystenta','Back to the assistant');
   step=null;
-  $('#botfilled span').textContent='Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.';
+  $('#botfilled span').textContent=T('Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.','The assistant has filled in the form. Check the details, tick the consent box and click “Send order”.');
   $('#botfilled').classList.add('show');
   setTimeout(()=>{
     closeBot(false); /* chowamy okno czatu, żeby nie zasłaniało formularza */
     $('#order').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
     setTimeout(()=>{fld.consent.focus({preventScroll:true});flash(fld.consent.closest('.consent'))},still?0:700);
-    setQuick([{t:'Wróć do podsumowania',fn:()=>summary('Oto Twoje odpowiedzi:')}]);
+    setQuick([{t:T('Wróć do podsumowania','Back to the summary'),fn:()=>summary(T('Oto Twoje odpowiedzi:','Here are your answers:'))}]);
   },still?0:1100);
 }
 async function start(){
   started=true;log.innerHTML='';for(const k in A)delete A[k];progress();editing=false;
-  await bot('Cześć! 👋 Jestem asystentem <strong>Versus AI</strong>.',still?0:400);
-  await bot('Zadam Ci kilka krótkich pytań i od razu wypełnię za Ciebie formularz zamówienia. Zajmie to około minuty.',still?0:700);
+  await bot(T('Cześć! 👋 Jestem asystentem <strong>Versus AI</strong>.','Hi! 👋 I’m the <strong>Versus AI</strong> assistant.'),still?0:400);
+  await bot(T('Zadam Ci kilka krótkich pytań i od razu wypełnię za Ciebie formularz zamówienia. Zajmie to około minuty.','I’ll ask you a few quick questions and fill in the order form for you. It takes about a minute.'),still?0:700);
   ask('service');
 }
 function restart(){if(busy)return;quick.innerHTML='';start()}
