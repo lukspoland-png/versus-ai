@@ -263,12 +263,48 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 .cb-fab{transition:transform .3s var(--ease),box-shadow .3s,opacity .25s}
 .cb-fab.away{opacity:0;pointer-events:none}
 
+/* branże */
+#branza{background:rgba(10,15,29,.6)}
+.ind-search{position:relative;display:flex;align-items:center;border:1px solid var(--line2);border-radius:999px;background:rgba(15,23,41,.88);transition:border-color .25s,box-shadow .25s}
+.ind-search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.ind-search svg{position:absolute;left:24px;width:20px;height:20px;pointer-events:none}
+.ind-search input{width:100%;background:none;border:0;outline:0;color:var(--ink);font:500 19px Inter,sans-serif;padding:20px 24px 20px 58px;border-radius:999px}
+.ind-search input::placeholder{color:#6f81a3}
+.ind-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}
+.ind-tags button{border:1px solid var(--line2);background:rgba(15,23,41,.7);color:var(--mut);border-radius:999px;padding:8px 16px;font:500 15px Inter,sans-serif;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.ind-tags button:hover{border-color:var(--cyan);color:var(--ink)}
+.ind-tags button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.1)}
+.ind-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;margin-bottom:20px;flex-wrap:wrap}
+.ind-top h3{font-size:26px}
+.ind-top p{color:var(--mut);margin-top:6px}
+.ind-sum{text-align:right}
+.ind-sum strong{display:block;font:700 40px/1 "Space Grotesk",sans-serif}
+.ind-sum span{font-size:14px;color:var(--mut)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.idea{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 22px;gap:4px 14px;text-align:left;background:rgba(15,23,41,.88);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .25s,transform .25s var(--ease),box-shadow .25s,background-color .25s;animation:ideaIn .5s var(--ease) both}
+.idea:hover{border-color:#2f5a8f;transform:translateY(-2px)}
+.idea[aria-pressed="true"]{border-color:var(--cyan);background:rgba(18,35,74,.92);box-shadow:0 16px 36px -22px rgba(34,211,238,.6)}
+.idea .e{font-size:26px;line-height:1;grid-row:span 3}
+.idea b{font:700 17px/1.3 "Space Grotesk",sans-serif}
+.idea .d{grid-column:2;color:var(--mut);font-size:15px;line-height:1.5}
+.idea .h{grid-column:2;color:var(--cyan);font-size:13px;font-weight:600;margin-top:4px}
+.idea .box{grid-column:3;grid-row:1;width:22px;height:22px;border:1.5px solid var(--line2);border-radius:6px;display:grid;place-items:center;transition:background-color .2s,border-color .2s}
+.idea .box svg{width:14px;height:14px;opacity:0;transition:opacity .2s}
+.idea[aria-pressed="true"] .box{background:var(--grad);border-color:transparent}
+.idea[aria-pressed="true"] .box svg{opacity:1}
+@keyframes ideaIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ind-cta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:20px;border:1px dashed var(--line2);border-radius:16px;padding:16px 16px 16px 22px;background:rgba(15,23,41,.6)}
+.ind-cta p{color:var(--mut)}
+.ind-cta p strong{color:var(--ink)}
+.ind-cta .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
 /* responsive */
 @media(max-width:980px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}.plans{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}.order{grid-template-columns:minmax(0,1fr)}.order aside{position:static}}
 @media(max-width:800px){.hero{background:rgba(10,15,29,.6)}.hero .wrap,.faqgrid,.head,.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:430px}.links a:not(.btn){display:none}.head{margin-bottom:32px}}
 @media(max-width:560px){
   .route{grid-template-columns:minmax(0,1fr)}
   .svc{grid-template-columns:minmax(0,1fr);padding:22px}.svc svg{grid-row:auto}
+  .ideas{grid-template-columns:minmax(0,1fr)}.ind-sum{text-align:left}.ind-cta .btn{flex:1 1 100%}
   .stage{min-height:0;padding:44px 0 20px}
   form.of{grid-template-columns:minmax(0,1fr)}
   .cta .btn{flex:1 1 100%}
@@ -295,7 +331,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 <nav aria-label="Menu główne" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Versus AI, na górę strony"><i aria-hidden="true"></i>Versus <b>AI</b></a>
   <div class="links">
-    <a href="#uslugi">Usługi</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a>
+    <a href="#uslugi">Usługi</a><a href="#branza">Twoja branża</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a>
     <a class="btn p" href="#zamow">Zamów wycenę</a>
   </div>
 </div></nav>
@@ -332,6 +368,29 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
     <p class="lead rv" style="--d:.1s">Cztery rzeczy, w których AI naprawdę oszczędza czas i pieniądze małej firmy. Możesz wziąć jedną albo połączyć je w całość.</p>
   </div>
   <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band" id="branza" aria-labelledby="h-branza"><div class="wrap">
+  <div class="head">
+    <div class="rv"><p class="eyebrow">Dla Twojej branży</p><h2 id="h-branza">Wpisz, czym się zajmujesz</h2></div>
+    <p class="lead rv" style="--d:.1s">Pokażemy Ci konkretne rzeczy, które AI może robić w Twojej firmie. Zaznacz te, które Ci się przydadzą, a przygotujemy propozycję.</p>
+  </div>
+  <div class="rv" style="--d:.15s">
+    <label class="ind-search" for="ind-q"><span class="sr">Twoja branża</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M13 13l5 5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="ind-q" type="search" autocomplete="off" placeholder="np. fryzjer, sklep internetowy, warsztat…" aria-describedby="ind-head">
+    </label>
+    <div class="ind-tags" id="ind-tags" role="group" aria-label="Popularne branże"></div>
+  </div>
+  <div class="ind-top" id="ind-head" aria-live="polite">
+    <div><h3 id="ind-name"></h3><p id="ind-sub">Kliknij kafelek, żeby go zaznaczyć.</p></div>
+    <div class="ind-sum"><strong class="grad" id="ind-h">0 h</strong><span id="ind-hl">tygodniowo do odzyskania</span></div>
+  </div>
+  <div class="ideas" id="ideas"></div>
+  <div class="ind-cta">
+    <p id="ind-cnt">Zaznacz pomysły, a przygotujemy dla Ciebie konkretną propozycję.</p>
+    <button class="btn p" type="button" id="ind-go" aria-disabled="true">Poproś o propozycję<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
 </div></section>
 
 <section class="band proc" id="proces" aria-labelledby="h-proces"><div class="wrap">
@@ -579,6 +638,137 @@ document.addEventListener('click',e=>{
 
 const errs={name:'#e-name',email:'#e-email',phone:'#e-phone',desc:'#e-desc',service:'#e-service',consent:'#e-consent'};
 const showErr=(k,msg)=>{$(errs[k]).textContent=msg;const el=k==='service'?$('#f-service'):fld[k];el.setAttribute('aria-invalid',msg?'true':'false')};
+
+/* ---------- pomysły dla branży ---------- */
+/* s = usługa w formularzu, h = ile godzin tygodniowo oszczędza (orientacyjnie) */
+const IND=[
+ {n:'salon beauty',t:'Salon beauty',k:'salon beauty fryzjer fryzjerka kosmetyczka kosmetyczny barber paznokcie manicure makijaz rzesy spa',i:[
+  ['📅','Rezerwacje przez całą dobę','Klientki same wybierają wolny termin na stronie, a Ty dostajesz gotową wizytę w kalendarzu.',5,'Strona www'],
+  ['🔔','Przypomnienia o wizycie','SMS lub e-mail dzień wcześniej. Mniej osób, które nie przychodzą.',2,'Automatyzacja'],
+  ['💬','Odpowiedzi na Instagramie','Czatbot odpowiada na „ile kosztuje?” i „czy jest wolne?”, zanim zdążysz odłożyć nożyczki.',4,'Czatbot'],
+  ['✨','Posty z Twoich zdjęć','Wrzucasz zdjęcie efektu, AI pisze opis i hashtagi.',2,'Agent AI'],
+  ['⭐','Prośba o opinię','Po wizycie klientka dostaje miłą wiadomość z linkiem do opinii w Google.',1,'Automatyzacja'],
+  ['🎁','Powrót stałych klientek','Przypomnienie, gdy minęło 6 tygodni od ostatniej wizyty.',1,'Automatyzacja']]},
+ {n:'gabinet',t:'Gabinet (lekarz, fizjo, psycholog)',k:'gabinet lekarz dentysta stomatolog fizjoterapeuta fizjo psycholog dietetyk weterynarz przychodnia terapeuta',i:[
+  ['📅','Zapisy online','Pacjent sam umawia wizytę o 23:00, bez dzwonienia do recepcji.',6,'Strona www'],
+  ['🔔','Przypomnienia i odwołania','Pacjent jednym kliknięciem potwierdza albo zwalnia termin.',2,'Automatyzacja'],
+  ['📋','Ankieta przed wizytą','Wywiad wypełniony w domu, a Ty masz go przed sobą na wizycie.',2,'Automatyzacja'],
+  ['💬','Asystent na stronie','Odpowiada o ceny, dojazd i przygotowanie do zabiegu.',3,'Czatbot'],
+  ['📝','Notatki z wizyty','Mówisz kilka zdań, AI układa z nich porządną notatkę i zalecenia.',4,'Agent AI'],
+  ['⭐','Opinie w Google','Automatyczna prośba o opinię po udanej wizycie.',1,'Automatyzacja']]},
+ {n:'restauracja',t:'Restauracja i kawiarnia',k:'restauracja kawiarnia bistro pizzeria bar food truck catering cukiernia piekarnia gastronomia',i:[
+  ['🪑','Rezerwacje stolików','Goście rezerwują na stronie i w Google, bez telefonów w godzinach szczytu.',4,'Strona www'],
+  ['💬','Czatbot na Messengerze','Godziny otwarcia, menu, alergeny i dowóz bez Twojej pomocy.',3,'Czatbot'],
+  ['🍽️','Menu dnia w social mediach','Zdjęcie dania zamienia się w gotowy post na Facebooka i Instagrama.',2,'Agent AI'],
+  ['📦','Zamówienia na wynos','Proste zamawianie ze strony, prosto na tablet w kuchni.',3,'Strona www'],
+  ['📊','Co się sprzedaje','Co tydzień krótki raport: hity, wtopy i co zamówić u dostawców.',2,'Automatyzacja'],
+  ['⭐','Odpowiedzi na opinie','AI proponuje uprzejme odpowiedzi na recenzje, Ty tylko zatwierdzasz.',1,'Agent AI']]},
+ {n:'sklep online',t:'Sklep internetowy',k:'sklep online sklep internetowy ecommerce e-commerce allegro shopify woocommerce sprzedaz internetowa butik',i:[
+  ['📦','„Gdzie jest moja paczka?”','Asystent sam sprawdza status zamówienia i odpowiada klientowi o każdej porze.',5,'Czatbot'],
+  ['✍️','Opisy produktów','Ze zdjęcia i kilku słów AI pisze opis, tytuł i słowa kluczowe, także po angielsku.',4,'Agent AI'],
+  ['↩️','Zwroty i reklamacje','Klient wypełnia prosty formularz, a Ty dostajesz gotową sprawę do kliknięcia.',2,'Automatyzacja'],
+  ['🛒','Porzucone koszyki','Miłe przypomnienie, które odzyskuje część sprzedaży bez Twojej pracy.',1,'Automatyzacja'],
+  ['📊','Raport w poniedziałek','Jedna wiadomość: co się sprzedało, czego brakuje, co domówić.',2,'Automatyzacja'],
+  ['📣','Newsletter i posty','AI przygotowuje kampanię z nowości i promocji, Ty tylko zatwierdzasz.',3,'Agent AI']]},
+ {n:'warsztat',t:'Warsztat samochodowy',k:'warsztat mechanik samochod auto wulkanizacja opony serwis blacharz lakiernik stacja kontroli',i:[
+  ['📅','Zapisy na przegląd i opony','Klient sam wybiera termin, a sezon opon przestaje być koszmarem.',4,'Strona www'],
+  ['🔧','„Czy auto jest gotowe?”','Klient dostaje SMS, gdy auto jest do odbioru. Koniec telefonów.',3,'Automatyzacja'],
+  ['🧾','Szybka wycena','Klient opisuje problem i wysyła zdjęcie, a Ty dostajesz uporządkowane zgłoszenie.',2,'Czatbot'],
+  ['🔔','Przypomnienie o przeglądzie','Po roku auto „samo” wraca do Ciebie na przegląd.',1,'Automatyzacja'],
+  ['📦','Zamówienia części','Lista części z kosztorysu idzie do hurtowni jednym kliknięciem.',2,'Agent AI'],
+  ['⭐','Opinie w Google','Prośba o opinię po odbiorze auta.',1,'Automatyzacja']]},
+ {n:'biuro',t:'Biuro rachunkowe i usługi biurowe',k:'biuro rachunkowe ksiegowa ksiegowosc kancelaria prawnik adwokat doradca podatkowy ubezpieczenia nieruchomosci agencja',i:[
+  ['📥','Zbieranie dokumentów','Klienci wrzucają faktury w jedno miejsce, a przypomnienia lecą same.',5,'Automatyzacja'],
+  ['🧾','Odczyt faktur','AI wyciąga z faktur kwoty, NIP-y i daty, zamiast przepisywania ręcznie.',6,'Agent AI'],
+  ['💬','Odpowiedzi na proste pytania','Czatbot tłumaczy terminy, dokumenty i cennik, a Ty zajmujesz się konkretami.',3,'Czatbot'],
+  ['✉️','Szkice maili','AI przygotowuje odpowiedź na maila klienta, Ty poprawiasz i wysyłasz.',3,'Agent AI'],
+  ['📅','Umawianie spotkań','Link do kalendarza zamiast pięciu maili „a może we wtorek?”.',1,'Automatyzacja'],
+  ['📊','Podsumowanie miesiąca','Automatyczny raport dla klienta: przychody, koszty, terminy.',2,'Automatyzacja']]},
+ {n:'remonty',t:'Remonty i budowlanka',k:'remonty budowlanka budowa wykonczenia hydraulik elektryk stolarz dekarz instalacje ogrody ogrodnik sprzatanie firma sprzatajaca',i:[
+  ['📸','Zapytanie ze zdjęciami','Klient opisuje zlecenie i dodaje zdjęcia, a Ty masz wszystko w jednym miejscu.',3,'Strona www'],
+  ['🧮','Wstępna wycena','AI liczy orientacyjny koszt z metrażu i zakresu prac.',4,'Agent AI'],
+  ['💬','Odpowiedzi po godzinach','Czatbot zbiera zlecenia, gdy Ty jesteś na budowie.',3,'Czatbot'],
+  ['📅','Plan ekipy','Kto, gdzie i kiedy. Ekipa dostaje plan na telefon.',2,'Automatyzacja'],
+  ['🖼️','Portfolio realizacji','Zdjęcia „przed i po” same trafiają na stronę i do social mediów.',2,'Agent AI'],
+  ['⭐','Opinie po zakończeniu','Automatyczna prośba o opinię po odbiorze prac.',1,'Automatyzacja']]},
+ {n:'fitness',t:'Fitness i sport',k:'fitness silownia trener trenerka personalny joga pilates crossfit sztuki walki basen sport taniec szkola tanca',i:[
+  ['📅','Zapisy na zajęcia','Grafik online z limitem miejsc i listą rezerwową.',4,'Strona www'],
+  ['💳','Karnety i płatności','Przypomnienie o kończącym się karnecie i płatność jednym kliknięciem.',2,'Automatyzacja'],
+  ['💬','Asystent dla nowych','Odpowiada o cennik, pierwsze zajęcia i co zabrać.',3,'Czatbot'],
+  ['🥗','Plany dla podopiecznych','AI przygotowuje szkic planu treningu i diety, Ty tylko poprawiasz.',4,'Agent AI'],
+  ['🔔','Powrót „uśpionych”','Miła wiadomość do osób, które nie przychodzą od miesiąca.',1,'Automatyzacja'],
+  ['📣','Posty i relacje','Pomysły na posty i gotowe opisy na cały tydzień.',2,'Agent AI']]},
+ {n:'wynajem',t:'Wynajem i noclegi',k:'wynajem noclegi apartament apartamenty hotel pensjonat agroturystyka domki airbnb booking pokoje wypozyczalnia',i:[
+  ['🏠','Rezerwacje bez prowizji','Własna strona z kalendarzem, żeby nie oddawać części zarobku portalom.',4,'Strona www'],
+  ['💬','Odpowiedzi dla gości','Parking, zwierzęta, zameldowanie. Czatbot odpowiada w kilku językach.',4,'Czatbot'],
+  ['🔑','Instrukcja przyjazdu','Dzień przed przyjazdem gość dostaje kod, mapkę i zasady.',2,'Automatyzacja'],
+  ['🧹','Plan sprzątania','Ekipa sprzątająca dostaje listę wyjazdów automatycznie.',1,'Automatyzacja'],
+  ['✍️','Opisy ofert','AI pisze atrakcyjne opisy po polsku, angielsku i niemiecku.',2,'Agent AI'],
+  ['⭐','Opinie po pobycie','Podziękowanie i prośba o opinię wysłane w dobrym momencie.',1,'Automatyzacja']]},
+ {n:'freelancer',t:'Freelancer i jednoosobowa firma',k:'freelancer jdg jednoosobowa grafik fotograf programista copywriter tlumacz korepetycje szkolenia coach konsultant',i:[
+  ['🌐','Wizytówka, która sprzedaje','Prosta strona z portfolio i formularzem zapytań.',2,'Strona www'],
+  ['💬','Wstępne rozmowy z klientem','Czatbot pyta o budżet, termin i zakres, zanim Ty poświęcisz czas.',3,'Czatbot'],
+  ['📝','Oferty w 5 minut','AI składa ofertę z Twoich notatek i cennika.',3,'Agent AI'],
+  ['🧾','Faktury i przypomnienia','Faktura po zakończeniu projektu i grzeczne przypomnienie o płatności.',2,'Automatyzacja'],
+  ['📅','Umawianie spotkań','Link do kalendarza zamiast wymiany maili.',1,'Automatyzacja'],
+  ['📣','Posty na LinkedIn','Z Twoich realizacji AI robi posty, które przyciągają klientów.',2,'Agent AI']]}
+];
+const IND_ANY={n:'',t:'',k:'',i:[
+  ['💬','Asystent na stronie','Odpowiada klientom na najczęstsze pytania o każdej porze.',3,'Czatbot'],
+  ['📅','Umawianie terminów','Klient sam wybiera termin, a Ty dostajesz go w kalendarzu.',3,'Strona www'],
+  ['✉️','Szkice odpowiedzi na maile','AI przygotowuje odpowiedź, Ty tylko poprawiasz i wysyłasz.',3,'Agent AI'],
+  ['📊','Raport tygodniowy','Najważniejsze liczby z firmy w jednej wiadomości w poniedziałek.',2,'Automatyzacja'],
+  ['📣','Posty do social mediów','Gotowe opisy i pomysły na posty na cały tydzień.',2,'Agent AI'],
+  ['⭐','Opinie w Google','Automatyczna prośba o opinię po wykonanej usłudze.',1,'Automatyzacja']]};
+{
+  const q=$('#ind-q'),tags=$('#ind-tags'),box=$('#ideas'),go=$('#ind-go');
+  const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04121f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let cur=null,label='';
+  const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+  const find=t=>{t=nz(t).trim();if(t.length<2)return null;
+    return IND.find(x=>nz(x.n)===t)||IND.find(x=>nz(x.k).split(' ').some(w=>w.length>2&&(w.startsWith(t)||t.startsWith(w))))||IND.find(x=>nz(x.k).includes(t))};
+  IND.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.n;b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{q.value=x.n;show(x,x.t)};tags.appendChild(b)});
+  function show(ind,name){
+    if(cur===ind&&label===name)return;cur=ind;label=name;
+    tags.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===ind.n)));
+    $('#ind-name').textContent=ind===IND_ANY?(name?'„'+name+'”':'Pomysły dla każdej firmy'):ind.t;
+    $('#ind-sub').textContent=ind===IND_ANY&&name?'Tej branży jeszcze nie mamy na liście, ale te pomysły pasują prawie wszędzie. Kliknij, żeby zaznaczyć.':'Kliknij kafelek, żeby go zaznaczyć.';
+    box.innerHTML='';
+    ind.i.forEach(([e,t,d,h,s],n)=>{const b=document.createElement('button');b.type='button';b.className='idea';b.setAttribute('aria-pressed','false');
+      b.dataset.t=t;b.dataset.h=h;b.dataset.s=s;b.style.animationDelay=(still?0:n*.05)+'s';
+      b.innerHTML=`<span class="e" aria-hidden="true">${e}</span><b>${esc(t)}</b><span class="box" aria-hidden="true">${CHECK}</span><span class="d">${esc(d)}</span><span class="h">⏱ ok. ${h} h tygodniowo</span>`;
+      b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));sum()};box.appendChild(b)});
+    sum();
+  }
+  const picked=()=>[...box.querySelectorAll('.idea[aria-pressed="true"]')];
+  function sum(){
+    const all=[...box.querySelectorAll('.idea')],p=picked(),list=p.length?p:all;
+    $('#ind-h').textContent='~'+list.reduce((a,b)=>a+ +b.dataset.h,0)+' h';
+    $('#ind-hl').textContent=p.length?'tygodniowo z zaznaczonych':'tygodniowo możesz odzyskać';
+    $('#ind-cnt').innerHTML=p.length?`Zaznaczone pomysły: <strong>${p.length}</strong>. Przygotujemy propozycję i wycenę.`:'Zaznacz pomysły, a przygotujemy dla Ciebie konkretną propozycję.';
+    go.setAttribute('aria-disabled',String(!p.length));
+  }
+  let tm;
+  q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=q.value.trim();if(!v){show(IND[3],IND[3].t);return}
+    const f=find(v);f?show(f,f.t):v.length>=3&&show(IND_ANY,v)},250)});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.dispatchEvent(new Event('input'))}});
+  go.onclick=()=>{
+    const p=picked();
+    if(!p.length){$('#ind-cnt').innerHTML='<strong>Najpierw zaznacz co najmniej jeden pomysł</strong>, klikając kafelek powyżej.';box.querySelector('.idea')?.focus();return}
+    const cnt={};p.forEach(b=>cnt[b.dataset.s]=(cnt[b.dataset.s]||0)+1);
+    const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    const r=setService(best);showErr('service','');if(r)flash(r.nextElementSibling);
+    const br=cur===IND_ANY?(label||'inna'):cur.t;
+    const txt='Branża: '+br+'.\nInteresuje mnie:\n'+p.map(b=>'- '+b.dataset.t+' (ok. '+b.dataset.h+' h tygodniowo)').join('\n');
+    const old=fld.desc.value.trim().replace(/^Branża:[\s\S]*?(\n\n|$)/,'').trim();
+    fld.desc.value=txt+(old?'\n\n'+old:'');showErr('desc','');
+    const bf=$('#botfilled');bf.querySelector('span').textContent='Wpisaliśmy wybrane pomysły do formularza. Uzupełnij imię i e-mail, zaznacz zgodę i kliknij „Wyślij zamówienie”.';bf.classList.add('show');
+    F.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+    setTimeout(()=>{fld.name.focus({preventScroll:true})},still?0:700);
+  };
+  show(IND[3],IND[3].t);
+}
 function validate(){
   const bad=[];
   const chk=(k,cond,msg)=>{showErr(k,cond?'':msg);if(!cond)bad.push(k)};
@@ -729,6 +919,7 @@ async function finish(){
   await bot('Super! Wpisałem wszystko do formularza zamówienia. Zostało Ci tylko <strong>zaznaczyć zgodę na kontakt</strong> i kliknąć <strong>„Wyślij zamówienie”</strong>. Już Cię tam przenoszę…');
   $('.cb-fab-t').textContent='Wróć do asystenta';
   step=null;
+  $('#botfilled span').textContent='Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.';
   $('#botfilled').classList.add('show');
   setTimeout(()=>{
     closeBot(false); /* chowamy okno czatu, żeby nie zasłaniało formularza */
