@@ -56,11 +56,22 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);ma
 .brand i{width:42px;height:42px;border-radius:10px;background:url(logo.jpg) -32px -27px/108px no-repeat;box-shadow:0 0 0 1px var(--line2)}
 .brand b{color:var(--cyan);font-weight:700}
 .links{display:flex;gap:4px 22px;margin-left:auto;align-items:center}
+.tools{display:flex;align-items:center;gap:12px}
+.links .menu-cta{display:none}
+.links a[aria-current="true"]{color:var(--ink)}
+.links a[aria-current="true"]::after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;flex:none;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:12px;background:rgba(15,23,41,.7);color:var(--ink);cursor:pointer;transition:border-color .2s}
+.burger:hover{border-color:var(--cyan)}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease),opacity .2s}
+.burger span+span{margin-top:5px}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .links a:not(.btn){position:relative;text-decoration:none;color:var(--mut);padding:10px 2px;font-size:15px;transition:color .2s}
 .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .links a:not(.btn):hover{color:var(--ink)}
 .links a:not(.btn):hover::after{transform:scaleX(1)}
-.links .btn{min-height:44px;padding:0 18px}
+.tools .btn,.links .btn{min-height:44px;padding:0 18px;white-space:nowrap}
 
 /* hero */
 .hero{position:relative;background:linear-gradient(90deg,rgba(10,15,29,.85) 0%,rgba(10,15,29,.4) 60%,transparent);padding-top:clamp(48px,7vw,104px)}
@@ -322,8 +333,18 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 .lang button[aria-pressed="true"]{background:var(--grad);color:#04121f}
 
 /* responsive */
+@media(max-width:1080px){
+  nav .wrap{position:relative}
+  .tools{margin-left:auto}
+  .burger{display:flex}
+  .links{position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,18px) 18px;background:#0a0f1d;border-bottom:1px solid var(--line);box-shadow:0 30px 40px -20px #000;max-height:calc(100dvh - 70px);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .3s var(--ease),visibility 0s .3s}
+  nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a0f1d}
+  nav.open .links{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s var(--ease)}
+  .links a:not(.btn){padding:14px 4px;font-size:17px;border-bottom:1px solid var(--line)}
+  .links a:not(.btn)::after{bottom:-1px;right:auto;width:48px}
+}
 @media(max-width:980px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}.plans{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}.order{grid-template-columns:minmax(0,1fr)}.order aside{position:static}}
-@media(max-width:800px){.hero{background:rgba(10,15,29,.6)}.hero .wrap,.faqgrid,.head,.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:430px}.links a:not(.btn){display:none}.head{margin-bottom:32px}}
+@media(max-width:800px){.hero{background:rgba(10,15,29,.6)}.hero .wrap,.faqgrid,.head,.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:430px}.head{margin-bottom:32px}}
 @media(max-width:560px){
   .route{grid-template-columns:minmax(0,1fr)}
   .svc{grid-template-columns:minmax(0,1fr);padding:22px}.svc svg{grid-row:auto}
@@ -331,8 +352,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
   .stage{min-height:0;padding:44px 0 20px}
   form.of{grid-template-columns:minmax(0,1fr)}
   .cta .btn{flex:1 1 100%}
-  .links .btn{padding:0 14px;font-size:15px;white-space:nowrap}
-  .links{gap:8px}.lang button{min-width:34px;padding:0 7px}
+  .tools{gap:8px}.tools>.btn{display:none}.links .menu-cta{display:flex;margin-top:16px}
+  .lang button{min-width:34px;padding:0 7px}
   .brand{font-size:18px}
   .trust{gap:16px 24px}.trust strong{font-size:24px}
   .cb-fab{right:14px;bottom:14px;height:62px;width:62px;padding:0;justify-content:center}
@@ -356,10 +377,14 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 
 <nav aria-label="Menu główne" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Versus AI, na górę strony"><i aria-hidden="true"></i>Versus <b>AI</b></a>
-  <div class="links">
-    <a href="#uslugi">Usługi</a><a href="#branza">Twoja branża</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a>
+  <div class="links" id="nav-links">
+    <a href="#uslugi">Usługi</a><a href="#branza">Twoja branża</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a><a href="#zamow">Kontakt</a>
+    <a class="btn p menu-cta" href="#zamow">Zamów wycenę</a>
+  </div>
+  <div class="tools">
     <div class="lang" role="group" aria-label="Język strony / Language"><button type="button" data-lang="pl" lang="pl" aria-pressed="true" aria-label="Polski">PL</button><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div>
     <a class="btn p" href="#zamow">Zamów wycenę</a>
+    <button class="burger" type="button" id="burger" aria-controls="nav-links" aria-expanded="false" aria-label="Otwórz menu"><span></span><span></span><span></span></button>
   </div>
 </div></nav>
 
@@ -585,7 +610,7 @@ $$('#order option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textConten
 if(EN){
   const D={
   'Przejdź do treści':'Skip to content','Menu główne':'Main menu','Versus AI, na górę strony':'Versus AI, back to top',
-  'Usługi':'Services','Twoja branża':'Your industry','Jak pracujemy':'How we work','Cennik':'Pricing','Pytania':'FAQ','Zamów wycenę':'Get a quote',
+  'Usługi':'Services','Twoja branża':'Your industry','Jak pracujemy':'How we work','Cennik':'Pricing','Pytania':'FAQ','Zamów wycenę':'Get a quote','Kontakt':'Contact','Otwórz menu':'Open menu',
   'Nowość':'New','Darmowa wycena w 24 godziny':'Free quote within 24 hours','Twoja firma.':'Your business.','Wsparta przez':'Powered by',
   'Robimy strony internetowe, chatboty i agentów AI, które pracują za Ciebie: odpowiadają klientom o każdej porze i zdejmują z Ciebie nudną robotę. Bez technicznego żargonu, krok po kroku.':'We build websites, chatbots and AI agents that work for you: they answer customers around the clock and take the boring tasks off your plate. No tech jargon, one step at a time.',
   'Zamów bezpłatną wycenę':'Get a free quote','Porozmawiaj z asystentem':'Chat with our assistant',
@@ -728,6 +753,24 @@ else{
 /* ---------- animacje przy przewijaniu ---------- */
 const nav=$('#nav');
 addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>10),{passive:true});
+
+/* ---------- menu: hamburger na telefonie i podświetlenie sekcji, na której jesteś ---------- */
+{
+  const burger=$('#burger'),links=$('#nav-links'),mob=matchMedia('(max-width:1080px)');
+  const setOpen=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',o?T('Zamknij menu','Close menu'):T('Otwórz menu','Open menu'));links.inert=mob.matches&&!o};
+  setOpen(false);
+  mob.addEventListener('change',()=>setOpen(false));
+  burger.onclick=()=>setOpen(!nav.classList.contains('open'));
+  links.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);burger.focus()}});
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false)});
+  const map=[...links.querySelectorAll('a:not(.btn)')].map(a=>[a,$(a.getAttribute('href'))]).filter(x=>x[1]);
+  const mark=()=>{const y=nav.offsetHeight+innerHeight*.3;let cur=null;
+    for(const [a,sec] of map){const r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=a}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=map[map.length-1][0];
+    map.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+  let mr=0;addEventListener('scroll',()=>{if(!mr)mr=requestAnimationFrame(()=>{mr=0;mark()})},{passive:true});addEventListener('resize',mark);mark();
+}
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   $$('.rv,.route').forEach(el=>io.observe(el));
