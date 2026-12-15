@@ -298,6 +298,23 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 .ind-cta p strong{color:var(--ink)}
 .ind-cta .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 
+/* WhatsApp */
+.wa-fab{position:fixed;right:30px;bottom:98px;z-index:59;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 12px 30px -10px rgba(37,211,102,.75);border:2px solid #0a0f1d;transition:transform .3s var(--ease),box-shadow .3s,opacity .25s}
+.wa-fab svg{width:26px;height:26px}
+.wa-fab:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 16px 36px -10px rgba(37,211,102,.9)}
+.wa-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);white-space:nowrap;background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;font:500 14px Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)}
+.wa-fab:hover .wa-tip,.wa-fab:focus-visible .wa-tip{opacity:1;transform:translate(0,-50%)}
+.cb-open .wa-fab,.wa-fab.away{opacity:0;pointer-events:none;transform:scale(.9)}
+.cb-wa{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 16px;border-bottom:1px solid var(--line);background:rgba(37,211,102,.07);font-size:14px;color:var(--mut)}
+.cb-wa span{flex:1;line-height:1.35}
+.cb-wa a{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:38px;padding:0 14px;border-radius:99px;background:#25d366;color:#04121f;font:600 14px Inter,sans-serif;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}
+.cb-wa a:hover{transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(37,211,102,.8)}
+.cb-wa svg{width:18px;height:18px}
+.wa-direct{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:#25d366;font-weight:600;text-decoration:none}
+.wa-direct:hover{text-decoration:underline;text-underline-offset:4px}
+.wa-direct svg{width:20px;height:20px}
+.wa-off{display:none!important}
+
 /* responsive */
 @media(max-width:980px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}.plans{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}.order{grid-template-columns:minmax(0,1fr)}.order aside{position:static}}
 @media(max-width:800px){.hero{background:rgba(10,15,29,.6)}.hero .wrap,.faqgrid,.head,.grid{grid-template-columns:minmax(0,1fr)}.stage{min-height:430px}.links a:not(.btn){display:none}.head{margin-bottom:32px}}
@@ -315,6 +332,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
   .cb-fab-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .cb-fab i{width:50px;height:50px;background-position:-33px -28px;background-size:110px}
   .cb-fab .dot{left:44px;top:2px}
+  .wa-fab{right:21px;bottom:88px}.wa-tip{display:none}
+  .cb-wa{padding:10px 12px}
   footer.site{padding-bottom:96px}
   .cb{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}
 }
@@ -434,6 +453,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
       <button class="btn p" type="button" data-open-bot>Wypełnij z asystentem</button>
     </div>
     <p class="direct">Wolisz napisać od razu? <a href="mailto:biuro.versusai@gmail.com">biuro.versusai@gmail.com</a></p>
+    <a class="wa-direct wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29z"/></svg>Napisz na WhatsAppie</a>
   </aside>
 
   <!--
@@ -522,6 +542,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 </div></footer>
 
 <!-- ===== CZATBOT (skrypt bez AI: zadaje pytania po kolei i wypełnia formularz) ===== -->
+<!-- WhatsApp: numer wpisuje się w jednym miejscu, w stałej WA_NUMBER w skrypcie niżej -->
+<a class="wa-fab wa-link" href="#" target="_blank" rel="noopener" aria-label="Napisz do nas na WhatsAppie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span class="wa-tip">Napisz na WhatsAppie</span></a>
 <button class="cb-fab" id="cb-fab" type="button" aria-controls="cb" aria-expanded="false"><i aria-hidden="true"></i><span class="dot" aria-hidden="true"></span><span class="cb-fab-t">Pomóc w zamówieniu?</span></button>
 <section class="cb" id="cb" role="dialog" aria-labelledby="cb-title" hidden>
   <div class="cb-head">
@@ -530,6 +552,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
     <button class="cb-ico" id="cb-restart" type="button" aria-label="Zacznij rozmowę od nowa" title="Zacznij od nowa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="cb-ico" id="cb-close" type="button" aria-label="Zamknij czat" title="Zamknij (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
+  <div class="cb-wa wa-row"><span>Wolisz napisać na WhatsAppie?</span><a class="wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29z"/></svg>WhatsApp</a></div>
   <div class="cb-prog" aria-hidden="true"><span id="cb-prog"></span></div>
   <div class="cb-log" id="cb-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Wiadomości czatu"></div>
   <div class="cb-quick" id="cb-quick" role="group" aria-label="Szybkie odpowiedzi"></div>
@@ -619,6 +642,15 @@ if('IntersectionObserver' in window){
   $$('.rv,.route').forEach(el=>io.observe(el));
 }else $$('.rv,.route').forEach(el=>el.classList.add('in'));
 $$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+/* ---------- WhatsApp ---------- */
+/* TU WPISZ NUMER: z kierunkowym, same cyfry, bez plusa i spacji, np. '48600123456'. Pusty = przyciski WhatsApp są ukryte. */
+const WA_NUMBER='';
+const WA_TEXT='Dzień dobry, mam pytanie o zamówienie.';
+{
+  const n=WA_NUMBER.replace(/\D/g,''),ok=n.length>=9;
+  $$('.wa-link').forEach(a=>{if(ok)a.href='https://wa.me/'+n+'?text='+encodeURIComponent(WA_TEXT);else (a.closest('.wa-row')||a).classList.add('wa-off')});
+}
 
 /* ---------- formularz zamówienia ---------- */
 const F=$('#order');
@@ -960,6 +992,7 @@ const fabCheck=()=>{
   const hit=[...F.querySelectorAll('input:not([type=radio]),textarea,select,.chips label,.consent,.formfoot .btn,.thanks.show')].some(el=>{const r=el.getBoundingClientRect();return r.bottom>f.top-m&&r.top<f.bottom+m&&r.right>f.left-m&&r.left<f.right+m});
   if(hit&&document.activeElement===fab)return;
   fab.classList.toggle('away',hit);
+  $('.wa-fab')?.classList.toggle('away',hit);
 };
 let fabRaf=0;const fabQueue=()=>{if(!fabRaf)fabRaf=requestAnimationFrame(()=>{fabRaf=0;fabCheck()})};
 addEventListener('scroll',fabQueue,{passive:true});addEventListener('resize',fabQueue);F.addEventListener('submit',()=>setTimeout(fabCheck,50));fabCheck();
