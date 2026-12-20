@@ -233,6 +233,9 @@ textarea{min-height:120px;resize:vertical}
 /* footer */
 footer.site{border-top:1px solid var(--line);background:#070b16;padding-block:32px}
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px}
+footer.site .pp{color:var(--mut);text-underline-offset:4px}
+footer.site .pp:hover{color:var(--cyan)}
+.consent a{color:var(--cyan);text-underline-offset:3px}
 
 /* reveal on scroll */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
@@ -572,7 +575,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
     </label>
 
     <div class="full">
-      <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="zgoda" required aria-describedby="e-consent"><span>Zgadzam się na kontakt w sprawie mojego zamówienia (e-mailem lub telefonicznie). <span class="req" aria-hidden="true">*</span></span></label>
+      <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="zgoda" required aria-describedby="e-consent"><span>Zgadzam się na kontakt w sprawie mojego zamówienia (e-mailem lub telefonicznie). <span class="ppl">Szczegóły w <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">polityce prywatności</a>.</span> <span class="req" aria-hidden="true">*</span></span></label>
       <span class="err" id="e-consent"></span>
     </div>
 
@@ -592,6 +595,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;j
 <footer class="site band"><div class="wrap">
   <a class="brand" href="#top"><i aria-hidden="true"></i>Versus <b>AI</b></a>
   <span>Strony, chatboty i agenci AI dla małych firm</span>
+  <a class="pp" href="polityka-prywatnosci.html">Polityka prywatności</a>
   <span>© 2026 Versus AI</span>
 </div></footer>
 
@@ -660,6 +664,7 @@ if(EN){
   'Budżet':'Budget','Wybierz…':'Choose…','do 2 000 zł':'up to 2,000 PLN','2 000 – 5 000 zł':'2,000 – 5,000 PLN','5 000 – 10 000 zł':'5,000 – 10,000 PLN','powyżej 10 000 zł':'over 10,000 PLN','Jeszcze nie wiem':'Not sure yet',
   'Termin':'Timeline','Jak najszybciej':'As soon as possible','W ciągu miesiąca':'Within a month','1–3 miesiące':'1–3 months','Bez pośpiechu':'No rush',
   'Zgadzam się na kontakt w sprawie mojego zamówienia (e-mailem lub telefonicznie).':'I agree to be contacted about my order (by email or phone).',
+  'Szczegóły w':'Details in our','polityce prywatności':'privacy policy','Polityka prywatności':'Privacy policy',
   'Nie wypełniaj tego pola':'Leave this field empty','pola wymagane':'required fields','Wyślij zamówienie':'Send order',
   'Strony, chatboty i agenci AI dla małych firm':'Websites, chatbots and AI agents for small businesses',
   'Napisz do nas na WhatsAppie':'Message us on WhatsApp','Pomóc w zamówieniu?':'Need help ordering?','Asystent Versus AI':'Versus AI assistant','● pomoże Ci wypełnić zamówienie':'● will help you fill in your order',
@@ -1350,7 +1355,7 @@ async function summary(intro){
 function fix(k){if(busy)return;user(T('Chcę poprawić: ','I’d like to change: ')+Q[k].label.toLowerCase());editing=true;ask(k)}
 async function finish(){
   if(busy)return;user(T('Wszystko się zgadza','All correct'));setQuick([]);
-  await bot(T('Super! Wpisałem wszystko do formularza zamówienia. Zostało Ci tylko <strong>zaznaczyć zgodę na kontakt</strong> i kliknąć <strong>„Wyślij zamówienie”</strong>. Już Cię tam przenoszę…','Great! I’ve filled in the order form for you. All that’s left is to <strong>tick the consent box</strong> and click <strong>“Send order”</strong>. Taking you there now…'));
+  await bot(T('Super! Wpisałem wszystko do formularza zamówienia. Zostało Ci tylko <strong>zaznaczyć zgodę na kontakt</strong> i kliknąć <strong>„Wyślij zamówienie”</strong>. Już Cię tam przenoszę…<br><small>Jak chronimy Twoje dane: <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">polityka prywatności</a>.</small>','Great! I’ve filled in the order form for you. All that’s left is to <strong>tick the consent box</strong> and click <strong>“Send order”</strong>. Taking you there now…<br><small>How we protect your data: <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">privacy policy</a>.</small>'));
   $('.cb-fab-t').textContent=T('Wróć do asystenta','Back to the assistant');
   step=null;const r=run;
   $('#botfilled span').textContent=T('Asystent wypełnił formularz. Sprawdź dane, zaznacz zgodę i kliknij „Wyślij zamówienie”.','The assistant has filled in the form. Check the details, tick the consent box and click “Send order”.');
