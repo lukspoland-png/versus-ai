@@ -368,7 +368,7 @@ footer.site .pp:hover{color:var(--cyan)}
 .lang button[aria-pressed="true"]{background:var(--grad);color:#04121f}
 
 /* responsive */
-@media(max-width:1080px){
+@media(max-width:1200px){
   nav .wrap{position:relative}
   .tools{margin-left:auto}
   .burger{display:flex}
@@ -413,7 +413,7 @@ footer.site .pp:hover{color:var(--cyan)}
 <nav aria-label="Menu główne" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Versus AI, na górę strony"><i aria-hidden="true"></i>Versus <b>AI</b></a>
   <div class="links" id="nav-links">
-    <a href="#uslugi">Usługi</a><a href="#branza">Twoja branża</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a><a href="#zamow">Kontakt</a>
+    <a href="#uslugi">Usługi</a><a href="#branza">Twoja branża</a><a href="#proces">Jak pracujemy</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a><a href="#zamow">Kontakt</a><a href="rozrywka.html" target="_blank" rel="noopener">Rozrywka<span class="sr"> (otwiera się w nowej karcie)</span></a>
     <a class="btn p menu-cta" href="#zamow">Zamów wycenę</a>
   </div>
   <div class="tools">
@@ -649,7 +649,7 @@ $$('#order option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textConten
 if(EN){
   const D={
   'Przejdź do treści':'Skip to content','Menu główne':'Main menu','Versus AI, na górę strony':'Versus AI, back to top',
-  'Usługi':'Services','Twoja branża':'Your industry','Jak pracujemy':'How we work','Cennik':'Pricing','Pytania':'FAQ','Zamów wycenę':'Get a quote','Kontakt':'Contact','Otwórz menu':'Open menu',
+  'Usługi':'Services','Twoja branża':'Your industry','Jak pracujemy':'How we work','Cennik':'Pricing','Pytania':'FAQ','Zamów wycenę':'Get a quote','Kontakt':'Contact','Rozrywka':'Entertainment','(otwiera się w nowej karcie)':'(opens in a new tab)','Otwórz menu':'Open menu',
   'Nowość':'New','Darmowa wycena w 24 godziny':'Free quote within 24 hours','Twoja firma.':'Your business.','Wsparta przez':'Powered by',
   'Robimy strony internetowe, chatboty i agentów AI, które pracują za Ciebie: odpowiadają klientom o każdej porze i zdejmują z Ciebie nudną robotę. Bez technicznego żargonu, krok po kroku.':'We build websites, chatbots and AI agents that work for you: they answer customers around the clock and take the boring tasks off your plate. No tech jargon, one step at a time.',
   'Zamów bezpłatną wycenę':'Get a free quote','Porozmawiaj z asystentem':'Chat with our assistant',
@@ -809,7 +809,7 @@ addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>10),{passive:
 
 /* ---------- menu: hamburger na telefonie i podświetlenie sekcji, na której jesteś ---------- */
 {
-  const burger=$('#burger'),links=$('#nav-links'),mob=matchMedia('(max-width:1080px)');
+  const burger=$('#burger'),links=$('#nav-links'),mob=matchMedia('(max-width:1200px)');
   const setOpen=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',o?T('Zamknij menu','Close menu'):T('Otwórz menu','Open menu'));links.inert=mob.matches&&!o};
   setOpen(false);
   mob.addEventListener('change',()=>setOpen(false));

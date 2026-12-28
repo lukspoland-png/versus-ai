@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rozrywka | Versus AI</title>
+<meta name="description" content="Gry Versus AI, w które zagrasz w przeglądarce. Zobacz zrzuty z rozgrywki i zagraj bez instalowania.">
+<meta name="theme-color" content="#0a0f1d">
+<link rel="canonical" href="https://versusai.pl/rozrywka.html">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('versus-lang')==='en')document.documentElement.lang='en'}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#0a0f1d;--bg2:#0f1729;--card:#131d33;--line:#22304f;--line2:#2c3d62;--ink:#eef4ff;--mut:#9fb0cf;--blue:#3b82f6;--cyan:#22d3ee;--grad:linear-gradient(135deg,var(--blue),var(--cyan));--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,15,29,.6),rgba(10,15,29,.92) 60%),url(tlo.jpg) center 30%/cover no-repeat}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08}
+p{margin:0 0 12px;text-wrap:pretty}
+a{color:var(--cyan);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cyan);color:#04121f;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,15,29,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,18px);max-width:calc(1200px + 10vw);margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px "Space Grotesk",sans-serif}
+.brand i{width:42px;height:42px;border-radius:10px;background:url(logo.jpg) -32px -27px/108px no-repeat;box-shadow:0 0 0 1px var(--line2)}
+.brand b{color:var(--cyan);font-weight:700}
+.tools{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:99px;background:rgba(15,23,41,.7)}
+.lang button{min-width:40px;min-height:34px;padding:0 10px;border:0;border-radius:99px;background:transparent;color:var(--mut);font:600 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background-color .2s,color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--grad);color:#04121f}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:rgba(15,23,41,.6);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;transition:border-color .2s,color .2s}
+.back:hover{border-color:var(--cyan);color:var(--cyan)}
+.back svg{width:16px;height:16px;flex:none}
+main{padding:clamp(36px,6vw,72px) max(5vw,18px) 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--grad);border-radius:2px}
+[data-l]{display:none}
+html[lang="pl"] [data-l="pl"],html[lang="en"] [data-l="en"]{display:revert}
+
+main{max-width:calc(1200px + 10vw);margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:60ch;margin:16px 0 0}
+.game{margin-top:clamp(28px,4vw,44px);background:rgba(15,23,41,.86);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,34px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:22px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12}
+.top p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;background:var(--grad);color:#04121f;box-shadow:0 8px 24px -10px rgba(34,211,238,.6);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(34,211,238,.75)}
+.btn svg{width:18px;height:18px;flex:none}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shots a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2);cursor:zoom-in;transition:border-color .2s}
+.shots a:hover{border-color:var(--cyan)}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s var(--ease)}
+.shots a:hover img{transform:scale(1.03)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.foot{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px}
+.foot p{margin:0}
+dialog{border:0;padding:0;margin:auto;background:transparent;color:var(--ink);width:min(1280px,94vw,calc((100dvh - 110px)*16/9));max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(4,8,18,.93)}
+dialog img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:var(--bg2)}
+.bar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.bar p{margin:0 auto 0 0;font-size:14px;color:var(--mut)}
+.bar button{width:46px;height:46px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.bar button:hover{border-color:var(--cyan);color:var(--cyan)}
+.bar svg{width:20px;height:20px}
+@media(max-width:760px){
+  .top{flex-direction:column;align-items:stretch}
+  .shots{gap:10px}
+}
+@media(max-width:560px){
+  body{font-size:15.5px}
+  .brand{font-size:18px}
+  .lang button{min-width:34px;padding:0 7px}
+  nav .back .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .back{padding:0 13px}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shots a:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="pl">Przejdź do treści</span><span data-l="en">Skip to content</span></a>
+
+<nav aria-label="Menu" id="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="Versus AI"><i aria-hidden="true"></i>Versus <b>AI</b></a>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Język strony / Language"><button type="button" data-lang="pl" lang="pl" aria-pressed="true" aria-label="Polski">PL</button><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+    <a class="back" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t"><span data-l="pl">Strona główna</span><span data-l="en">Home</span></span></a>
+  </div>
+</div></nav>
+
+<main id="main">
+<span class="eyebrow"><span data-l="pl" lang="pl">Rozrywka</span><span data-l="en" lang="en">Entertainment</span></span>
+<h1><span data-l="pl" lang="pl">Zagraj w nasze gry</span><span data-l="en" lang="en">Play our games</span></h1>
+<p class="lead"><span data-l="pl" lang="pl">Każda działa w przeglądarce i nie trzeba nic instalować. Kliknij zrzut, żeby go powiększyć.</span><span data-l="en" lang="en">They all run in your browser, with nothing to install. The games are in Polish. Click a screenshot to enlarge it.</span></p>
+
+<article class="game" aria-labelledby="petla-mistrzow">
+  <div class="top">
+    <div><h2 id="petla-mistrzow" lang="pl">Pętla Mistrzów</h2>
+    <p><span data-l="pl" lang="pl">Wyścig 3D na trzy okrążenia z jedenastoma rywalami: na torze o złotej godzinie, w ulewie, nocą w mieście albo o zachodzie słońca w górach.</span><span data-l="en" lang="en">A three-lap 3D race against eleven rivals: on a track at golden hour, in heavy rain, in a city at night or in the mountains at sunset.</span></p></div>
+    <a class="btn" href="https://lukspoland-png.github.io/petla-mistrzow/" target="_blank" rel="noopener"><span data-l="pl" lang="pl">Zagraj</span><span data-l="en" lang="en">Play</span><span class="sr"> Pętla Mistrzów <span data-l="pl" lang="pl">(otwiera się w nowej karcie)</span><span data-l="en" lang="en">(opens in a new tab)</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></a>
+  </div>
+  <div class="shots">
+    <a href="gry/petla-mistrzow-1.webp"><img src="gry/petla-mistrzow-1-m.webp" srcset="gry/petla-mistrzow-1-m.webp 640w, gry/petla-mistrzow-1.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Walka o ósme miejsce na torze wyścigowym" data-en="Fighting for eighth place on the race track"></a>
+    <a href="gry/petla-mistrzow-2.webp"><img src="gry/petla-mistrzow-2-m.webp" srcset="gry/petla-mistrzow-2-m.webp 640w, gry/petla-mistrzow-2.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Nocny wyścig przez miasto pełne neonów" data-en="Night race through a city full of neon signs"></a>
+    <a href="gry/petla-mistrzow-3.webp"><img src="gry/petla-mistrzow-3-m.webp" srcset="gry/petla-mistrzow-3-m.webp 640w, gry/petla-mistrzow-3.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Wyścig w górach o zachodzie słońca" data-en="Mountain race at sunset"></a>
+  </div>
+</article>
+
+<article class="game" aria-labelledby="sokoly-kontra-wilki">
+  <div class="top">
+    <div><h2 id="sokoly-kontra-wilki" lang="pl">Sokoły kontra Wilki</h2>
+    <p><span data-l="pl" lang="pl">Taktyczna strzelanka z botami, w której walczysz w drużynie 3 na 3 albo sam przeciwko wszystkim.</span><span data-l="en" lang="en">A tactical shooter with bots where you fight in a 3 v 3 team or on your own against everyone.</span></p></div>
+    <a class="btn" href="https://lukspoland-png.github.io/sokoly-kontra-wilki/" target="_blank" rel="noopener"><span data-l="pl" lang="pl">Zagraj</span><span data-l="en" lang="en">Play</span><span class="sr"> Sokoły kontra Wilki <span data-l="pl" lang="pl">(otwiera się w nowej karcie)</span><span data-l="en" lang="en">(opens in a new tab)</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></a>
+  </div>
+  <div class="shots">
+    <a href="gry/sokoly-kontra-wilki-1.webp"><img src="gry/sokoly-kontra-wilki-1-m.webp" srcset="gry/sokoly-kontra-wilki-1-m.webp 640w, gry/sokoly-kontra-wilki-1.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Wymiana ognia na dziedzińcu zamku" data-en="Firefight in the castle courtyard"></a>
+    <a href="gry/sokoly-kontra-wilki-2.webp"><img src="gry/sokoly-kontra-wilki-2-m.webp" srcset="gry/sokoly-kontra-wilki-2-m.webp 640w, gry/sokoly-kontra-wilki-2.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Widok ze schodów na ulicę z autobusem na mapie Miasto" data-en="View from the stairs of a street with a bus on the Miasto (City) map"></a>
+    <a href="gry/sokoly-kontra-wilki-3.webp"><img src="gry/sokoly-kontra-wilki-3-m.webp" srcset="gry/sokoly-kontra-wilki-3-m.webp 640w, gry/sokoly-kontra-wilki-3.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Port z kontenerami, dźwigiem i statkiem" data-en="Port with containers, a crane and a ship"></a>
+  </div>
+</article>
+
+<article class="game" aria-labelledby="blacharz-plakal">
+  <div class="top">
+    <div><h2 id="blacharz-plakal" lang="pl">Blacharz Płakał</h2>
+    <p><span data-l="pl" lang="pl">Wyścigi z demolką po osiedlu Pastelowo, które wygrywasz, gdy dojedziesz pierwszy albo rozwalisz wszystkich rywali.</span><span data-l="en" lang="en">Demolition races around the Pastelowo housing estate that you win by finishing first or wrecking every rival.</span></p></div>
+    <a class="btn" href="https://lukspoland-png.github.io/blacharz-plakal/" target="_blank" rel="noopener"><span data-l="pl" lang="pl">Zagraj</span><span data-l="en" lang="en">Play</span><span class="sr"> Blacharz Płakał <span data-l="pl" lang="pl">(otwiera się w nowej karcie)</span><span data-l="en" lang="en">(opens in a new tab)</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></a>
+  </div>
+  <div class="shots">
+    <a href="gry/blacharz-plakal-1.webp"><img src="gry/blacharz-plakal-1-m.webp" srcset="gry/blacharz-plakal-1-m.webp 640w, gry/blacharz-plakal-1.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Trzy auta obok siebie na osiedlowej ulicy" data-en="Three cars side by side on an estate street"></a>
+    <a href="gry/blacharz-plakal-2.webp"><img src="gry/blacharz-plakal-2-m.webp" srcset="gry/blacharz-plakal-2-m.webp 640w, gry/blacharz-plakal-2.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Mały samochód zderza się z betoniarką na zaśnieżonej trasie" data-en="A small car collides with a cement mixer on a snowy track"></a>
+    <a href="gry/blacharz-plakal-3.webp"><img src="gry/blacharz-plakal-3-m.webp" srcset="gry/blacharz-plakal-3-m.webp 640w, gry/blacharz-plakal-3.webp 1280w" sizes="(max-width:560px) 90vw, (max-width:1300px) 30vw, 370px" width="1280" height="720" loading="lazy" decoding="async" alt="Wybuch podczas nocnego wyścigu" data-en="Explosion during a night race"></a>
+  </div>
+</article>
+
+<div class="foot">
+  <a class="back" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="pl">Wróć na stronę główną</span><span data-l="en">Back to home page</span></a>
+  <p>© <span id="rok">2026</span> <a href="https://www.versusai.pl">VERSUSAI</a></p>
+</div>
+</main>
+
+<dialog id="box" aria-labelledby="cap">
+  <img id="big" alt="" width="1280" height="720">
+  <div class="bar"><p id="cap" aria-live="polite"></p>
+    <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</dialog>
+
+<script>
+{
+const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={"pl": ["Rozrywka | Versus AI", "Gry Versus AI, w które zagrasz w przeglądarce. Zobacz zrzuty z rozgrywki i zagraj bez instalowania."], "en": ["Entertainment | Versus AI", "Versus AI games you can play in your browser. See the screenshots and play with nothing to install."]};
+const A={pl:{prev:'Poprzedni zrzut',next:'Następny zrzut',close:'Zamknij',zoom:'Powiększ: '},en:{prev:'Previous screenshot',next:'Next screenshot',close:'Close',zoom:'Enlarge: '}};
+const shots=$$('.shots a'),box=$('#box'),big=$('#big');
+$$('.shots img').forEach(i=>i.dataset.pl=i.alt);
+$('#rok').textContent=new Date().getFullYear();
+function set(l){
+  root.lang=l;
+  document.title=T[l][0];
+  $('meta[name="description"]').setAttribute('content',T[l][1]);
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  shots.forEach(a=>{const i=a.firstElementChild;i.alt=i.dataset[l];a.setAttribute('aria-label',A[l].zoom+i.alt)});
+  for(const k of ['prev','next','close'])$('#'+k).setAttribute('aria-label',A[l][k]);
+}
+set(root.lang==='en'?'en':'pl');
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{
+  try{localStorage.setItem('versus-lang',b.dataset.lang)}catch(e){}
+  set(b.dataset.lang);
+}));
+
+/* powiększanie: klik albo Enter, strzałki zmieniają zrzut w tej samej grze, Esc zamyka */
+let set3=[],n=0;
+const show=i=>{n=(i+set3.length)%set3.length;const a=set3[n],im=a.firstElementChild;big.src=a.href;big.alt=im.alt;$('#cap').textContent=im.alt+' ('+(n+1)+'/'+set3.length+')'};
+shots.forEach(a=>a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||!box.showModal)return;
+  e.preventDefault();set3=[...a.parentNode.children];show(set3.indexOf(a));box.showModal();
+}));
+$('#prev').onclick=()=>show(n-1);
+$('#next').onclick=()=>show(n+1);
+$('#close').onclick=()=>box.close();
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+box.addEventListener('close',()=>set3[n]&&set3[n].focus());
+}
+</script>
+</body>
+</html>
